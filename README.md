@@ -2,7 +2,7 @@
 
 **ASUS ROG Zephyrus M16 (2022) GU603ZM — Hackintosh EFI**
 
-适用于 ASUS ROG 幻 16 (2022) GU603ZM 的黑苹果 EFI 文件夹。
+适用于 ASUS ROG Zephyrus M16（2022，GU603ZM）的黑苹果 EFI 文件夹。
 
 如果这个 EFI 对你有帮助，请给这个项目点个 Star。
 
@@ -20,23 +20,23 @@
 
 1. **rog-v25-package 驱动包**
 
-   包含三个经过修改的驱动：`AsusWmi.kext`、`IntelPower.kext`、`SMCNvidiaGPU.kext`，以便让 iStat 正常显示。
+   包含三个经过修改的驱动：`AsusWmi.kext`、`IntelPower.kext`、`SMCNvidiaGPU.kext`，以便让 iStat Menus 正常显示数据。
 
 2. **ROGcontrol 控制中心**
 
-   经过修改后适配 12700H，并增加了键盘神光同步、键盘呼吸颜色等功能（原版只有单一颜色，只能调节亮度，无法调节颜色）。它是使用 MHelper-0.3.1（<https://github.com/FranciumOS-org/MHelper>）与 RogControl 0.6.0（*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*，原版仅支持 AMD CPU，<https://github.com/thanhnndev/rog-control-macos>）合并修改而成的。ROGcontrol 已重新打包并添加中文语言包，加入内置扬声器与耳机的自动切换界面，并且已经认证成功。传感器部分使用 WorkBuddy 的 `AsusWmi.kext` 修改版，电源部分使用 12700H 专用的 `IntelPower.kext` 修改版。
+   经过修改后适配 12700H，并增加了键盘神光同步、键盘呼吸颜色等功能（原版只有单一颜色，只能调节亮度，无法调节颜色）。它基于 MHelper-0.3.1（<https://github.com/FranciumOS-org/MHelper>）与 RogControl 0.6.0（*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*，原版仅支持 AMD CPU，<https://github.com/thanhnndev/rog-control-macos>）合并修改而成。ROGcontrol 已重新打包，加入中文语言包和内置扬声器与耳机的自动切换界面，并已通过认证。传感器部分使用 WorkBuddy 修改的 `AsusWmi.kext`，电源部分使用 12700H 专用的 `IntelPower.kext` 修改版。
 
 3. **麦克风驱动适配**
 
-   修改了 `IntelSSTDMIC.kext`，使其适配 Alder Lake 12 代平台。
+   修改了 `IntelSSTDMIC.kext`，使其适配 Alder Lake（第 12 代）平台。
 
 4. **专用声卡 ID**
 
-   添加 ROG Zephyrus M16 (GU603ZM) 专用声卡 ID，`layout-id: 97`，已包含在 EFI 的 AppleALC 中。现在内置四个扬声器正常工作，插入耳机后声音正常切换到耳机。
+   添加了 ROG Zephyrus M16 (GU603ZM) 专用声卡 ID（`layout-id` 为 97），已包含在 EFI 的 AppleALC 中。现在内置四个扬声器正常工作，插入耳机后声音会自动切换到耳机。
 
 5. **显卡传感器数据**
 
-   `SMCNvidiaGPU` 为修改版，已升级到 2.5 版本，让 iStat Menus 能正常读取数据。未修改前风扇不显示、功耗等数据也不正确，原版应该是为桌面平台设计的。
+   `SMCNvidiaGPU` 为修改版，已升级到 2.5 版本，使 iStat Menus 能够正常读取数据。修改前风扇转速不显示、功耗等数据也不正确，原版应该是为桌面平台设计的。
 
 6. **雷电设备支持**
 
@@ -44,23 +44,23 @@
 
 7. **键盘与触控板**
 
-   键盘和触控板工作正常，并在 DeviceProperties 中添加了触控板设备属性，否则触控无法工作。
+   键盘和触控板工作正常。已在 DeviceProperties 中添加触控板设备属性；如果不添加，触控板将无法工作。
 
 8. **键盘快捷键**
 
-   快捷键已实现：F1–F5 已验证，M1–M4 已验证，F6–F12 尚未验证（有待考察）。
+   快捷键已实现：F1–F5 与 M1–M4 已验证，F6–F12 尚未验证。
 
 9. **kext 加载顺序**
 
-   请勿更改 kext 的加载顺序，否则或多或少会出现问题。
+   请勿更改 kext 的加载顺序，否则可能会出现各种问题。
 
 10. **睿频显示**
 
-    `HWPRequestFix-0.3.0-12700H` 为 12700H 专用，最大睿频 4.7 GHz（P 核）/ 3.5 GHz（E 核）显示正常。
+    `HWPRequestFix-0.3.0-12700H` 为 12700H 专用，最大睿频显示为 4.7 GHz（P 核）/ 3.5 GHz（E 核），读数正常。
 
 11. **WhateverXe 签名依赖**
 
-    `AMFIAnchor.kext` 与 `AMFIAnchorInjector.kext` 是 WhateverXe 正常工作的数字签名必要条件。进入系统后请安装 `WhateverXe-Graphics-0.4.5.pkg`，否则无法工作。
+    `AMFIAnchor.kext` 与 `AMFIAnchorInjector.kext` 是 WhateverXe 正常工作所必需的数字签名组件。进入系统后请安装 `WhateverXe-Graphics-0.4.5.pkg`，否则 WhateverXe 无法工作。
 
 12. **Windows 下的模式切换**
 
@@ -68,7 +68,7 @@
 
 13. **睡眠功能**
 
-    睡眠功能尚未完成：混合模式下睡眠显示正常，但独显模式下无法真正省电，风扇仍然会转。
+    睡眠功能尚未完善：混合模式下睡眠正常，但独显模式下无法真正省电，风扇仍然会转。
 
 ---
 
@@ -84,35 +84,35 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 
 1. **rog-v25-package**
 
-   Includes three modified drivers: `AsusWmi.kext`, `IntelPower.kext`, and `SMCNvidiaGPU.kext`, so that iStat displays correctly.
+   Includes three modified drivers: `AsusWmi.kext`, `IntelPower.kext`, and `SMCNvidiaGPU.kext`, so that iStat Menus displays data correctly.
 
 2. **ROGcontrol**
 
-   Modified for the 12700H, with added keyboard Aura Sync and breathing-color effects (the original only had a single color with adjustable brightness, but no color control). It was built by merging MHelper-0.3.1 (<https://github.com/FranciumOS-org/MHelper>) with RogControl 0.6.0 (*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*, originally AMD-only, <https://github.com/thanhnndev/rog-control-macos>). ROGcontrol has been repackaged with a Chinese language pack, an interface for automatically switching between the built-in speakers and headphones, and has been successfully notarized. Sensors use WorkBuddy's modified `AsusWmi.kext`, and power uses the 12700H-specific modified `IntelPower.kext`.
+   Modified for the 12700H, with added keyboard Aura Sync and breathing-color effects (the original only had a single color with adjustable brightness, but no color control). It is based on a merge of MHelper-0.3.1 (<https://github.com/FranciumOS-org/MHelper>) and RogControl 0.6.0 (*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*, originally AMD-only, <https://github.com/thanhnndev/rog-control-macos>). ROGcontrol has been repackaged with a Chinese language pack and an interface for automatically switching between the built-in speakers and headphones, and has been successfully notarized. Sensors use WorkBuddy's modified `AsusWmi.kext`, and power management uses the 12700H-specific modified `IntelPower.kext`.
 
 3. **Microphone driver**
 
-   Modified `IntelSSTDMIC.kext` for the Alder Lake 12th-generation platform.
+   Modified `IntelSSTDMIC.kext` for the Alder Lake (12th-generation) platform.
 
 4. **Dedicated audio layout**
 
-   Added a dedicated audio ID for the ROG Zephyrus M16 (GU603ZM), `layout-id: 97`, already included in AppleALC inside the EFI. The four built-in speakers now work correctly, and audio switches to the headphones when plugged in.
+   Added a dedicated audio layout ID for the ROG Zephyrus M16 (GU603ZM), with `layout-id` set to 97, already included in AppleALC inside the EFI. The four built-in speakers now work correctly, and audio switches to the headphones when they are plugged in.
 
 5. **GPU sensor data**
 
-   `SMCNvidiaGPU` is a modified, upgraded 2.5 version so that iStat Menus can read data correctly. Before the modification, the fan was not displayed and power readings were wrong; the original version appears to be designed for desktop machines.
+   `SMCNvidiaGPU` is a modified version upgraded to 2.5 so that iStat Menus can read data correctly. Before the modification, the fan speed was not displayed and power readings were wrong; the original version appears to be designed for desktop machines.
 
 6. **Thunderbolt support**
 
-   Added Thunderbolt device injection properties to make Thunderbolt devices work. Confirmed in terminal, but untested with an actual Thunderbolt device (to be verified).
+   Added Thunderbolt device injection properties to make Thunderbolt devices work. Confirmed in the terminal, but untested with an actual Thunderbolt device (to be verified).
 
 7. **Keyboard and trackpad**
 
-   The keyboard and trackpad work correctly, with trackpad device properties added in DeviceProperties — without them, the trackpad would not work.
+   The keyboard and trackpad work correctly, with trackpad device properties added to DeviceProperties — without them, the trackpad would not work.
 
 8. **Keyboard shortcuts**
 
-   Shortcuts are implemented: F1–F5 and M1–M4 are verified; F6–F12 are not yet verified (to be checked).
+   Shortcuts are implemented: F1–F5 and M1–M4 are verified; F6–F12 are not yet verified.
 
 9. **Kext load order**
 
@@ -120,11 +120,11 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 
 10. **Turbo frequency display**
 
-    `HWPRequestFix-0.3.0-12700H` is specific to the 12700H; the maximum turbo frequency displays correctly at 4.7 GHz (P-cores) / 3.5 GHz (E-cores).
+    `HWPRequestFix-0.3.0-12700H` is specific to the 12700H; the maximum turbo frequency is displayed correctly as 4.7 GHz (P-cores) / 3.5 GHz (E-cores).
 
 11. **WhateverXe signature dependency**
 
-    `AMFIAnchor.kext` and `AMFIAnchorInjector.kext` are required for WhateverXe's code signature. After booting into the system, install `WhateverXe-Graphics-0.4.5.pkg`, otherwise it will not work.
+    `AMFIAnchor.kext` and `AMFIAnchorInjector.kext` provide the code signature required for WhateverXe to work. After booting into the system, install `WhateverXe-Graphics-0.4.5.pkg`, otherwise WhateverXe will not work.
 
 12. **Mode switching in Windows**
 
@@ -150,7 +150,7 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 ### 系统概览
 
 ![macOS Tahoe 系统概览](<截屏2026-11-28 20.56.53.png>)
-![系统软件信息：macOS 26.7.3 / OpenCore](<截屏2026-11-27 20.44.26.png>)
+![系统软件信息：macOS 26.7.3](<截屏2026-11-27 20.44.26.png>)
 
 ### 声卡与麦克风
 
