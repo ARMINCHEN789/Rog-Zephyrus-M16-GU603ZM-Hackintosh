@@ -184,6 +184,10 @@ GU603ZM 的 AppleALC 内嵌了 93–97 五个专用布局。layout 97 虽有高�
 3. 重启，进入「系统设置 → 声音」，确认内建输出正常，逐个试四个扬声器。
 4. 插入耳机确认自动切换。
 
+**三码与隐私说明**
+
+发布包中的序列号、主板序列号（MLB）、UUID 与网卡 ROM 已全部清空，`PlatformInfo → Automatic` 设为 `true`。首次开机时 OpenCore 会为你的机器自动生成专属三码，无需手动填写，也不会泄露原作者的机器信息。
+
 **回退方法**
 
 用你原来的 EFI 备份覆盖即可。若只想回退声卡改动：把 `config.plist` 的 `layout-id` 改回 97，并把 `AppleALC.kext/Contents/Info.plist` 恢复为原版（Releases 中同时提供原始 `Info.plist.original`）。
@@ -267,7 +271,7 @@ Disable **Secure Boot**.
 
 1. Create a bootable USB with OpenCore.
 2. Clone this repository to your EFI folder.
-3. Generate your own SMBIOS (MacBookPro16,1) using GenSMBIOS and replace it in `config.plist`, or simply use OCAT to generate one.
+3. Generate your own SMBIOS (MacBookPro16,1) using GenSMBIOS and replace it in `config.plist`, or simply use OCAT to generate one. **Note:** the published EFI has all serial numbers, MLB, UUID and ROM cleared with `PlatformInfo → Automatic = true`, so OpenCore generates a unique set of three codes automatically on first boot — no manual entry needed and no personal data from the author is included.
 4. Boot from the USB and install macOS.
 5. After installation, mount the EFI partition of the SSD and copy the EFI folder from the USB to the SSD.
 6. Reboot and enjoy your Hackintosh!
