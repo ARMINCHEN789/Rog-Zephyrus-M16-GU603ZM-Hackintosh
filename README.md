@@ -30,13 +30,13 @@
 
    修改了 `IntelSSTDMIC.kext`，使其适配 Alder Lake（第 12 代）平台。
 
-4. **专用声卡 ID（四个扬声器修复）**
+4. **专用声卡方案（四个扬声器修复）**
 
-   本机使用 ROG Zephyrus M16 (GU603ZM) 专用声卡 ID `layout-id` 为 **93**（`alc-layout-id=0x5d`），已包含在 EFI 的 AppleALC 中。内置四个扬声器（2 个高音 + 2 个低音炮）全部正常工作，插入耳机后声音会自动切换到耳机。
+   本机使用 ROG Zephyrus M16 (GU603ZM) 专用声卡方案：`SimpleHDA.kext 1.0.4` 配合 `layout-id = 99`（声卡路径 `PciRoot(0x0)/Pci(0x1F,0x3)`）。内置四个扬声器（2 个高音 + 2 个低音炮）全部正常工作，插入耳机后声音会自动切换到耳机。**`layout-id = 99` 必须保留**——SimpleHDA 靠它在内置配置库中匹配本机方案，删掉会导致声卡失效。
 
-   **为什么是 93 而不是 97**：AppleALC 内预置了 93–97 五个 GU603ZM 专用布局。layout 97 名为 "mirrored shared DAC speaker path"，其内嵌 PathMap 的 `IntSpeaker` 为空、没有四声道 DSP，只能输出 2 声道；layout 93 则带有完整的 `Dsp2To4Splitter × 2 + Dsp4ChOutput` 四声道 DSP。但 93 原本缺少高音功放的 GPIO 使能 verb，只有低音炮出声。因此在 layout 93 的 `ConfigData` 中补入了 layout 97 独有的 5 条 verb（引脚配置 `02171c30` / `02171e21` / `02171f03`，以及 GPIO 使能 `02050010` / `02040020`），四声道 DSP 与高音使能同时生效。**AppleALC 二进制未改动**，只修改了 `AppleALC.kext/Contents/Info.plist` 中 layout 93 的 `ConfigData`。
+   **方案来历**：早年（V1 / mod-v1）在 AppleALC 上做四喇叭修复时，以 layout 93 完整的 `Dsp2To4Splitter × 2 + Dsp4ChOutput` 四声道 DSP 为底子，补入 layout 97 独有的 5 条 verb（引脚配置 `02171c30` / `02171e21` / `02171f03`，以及 GPIO 使能 `02050010` / `02040020`）打开高音功放，圈内习惯把这套方案称作「ID97」。V1.3 起移除 AppleALC、改用 SimpleHDA，把这套配置整体迁入其内置配置库并重新编号为 **layout 99**（共 53 条 verb），已按本机 ALC285 原始针脚拓扑逐项核对无误。
 
-   注：系统「声音设置」中仍显示内建输出为 2 声道属正常现象——4 路由 AppleALC 软件 DSP 在底层拆分，上层只交付 2 路逻辑立体声。
+   注：系统「声音设置」中仍显示内建输出为 2 声道属正常现象——4 路由软件 DSP 在底层拆分，上层只交付 2 路逻辑立体声。
 
 5. **显卡传感器数据**
 
@@ -98,13 +98,13 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 
    Modified `IntelSSTDMIC.kext` for the Alder Lake (12th-generation) platform.
 
-4. **Dedicated audio layout (four-speaker fix)**
+4. **Dedicated audio scheme (four-speaker fix)**
 
-   This machine uses the dedicated ROG Zephyrus M16 (GU603ZM) audio layout ID `layout-id` **93** (`alc-layout-id=0x5d`), already included in AppleALC inside the EFI. All four built-in speakers (2 tweeters + 2 dual-force woofers) work correctly, and audio switches to the headphones when plugged in.
+   This machine uses `SimpleHDA.kext 1.0.4` with `layout-id = 99` (audio path `PciRoot(0x0)/Pci(0x1F,0x3)`). All four built-in speakers (2 tweeters + 2 dual-force woofers) work correctly, and audio switches to the headphones when plugged in. **Keep `layout-id = 99`** — SimpleHDA uses it to select the built-in configuration for this machine; removing it breaks audio.
 
-   **Why 93 instead of 97**: AppleALC ships with five GU603ZM-specific layouts, 93–97. Layout 97 ("mirrored shared DAC speaker path") has an empty `IntSpeaker` path with no four-channel DSP, so it only outputs 2 channels. Layout 93 carries the full `Dsp2To4Splitter × 2 + Dsp4ChOutput` four-channel DSP, but originally lacked the GPIO enable verbs for the tweeters, so only the woofers produced sound. The fix adds layout 97's five unique verbs to layout 93's `ConfigData` (pin config `02171c30` / `02171e21` / `02171f03`, plus GPIO enable `02050010` / `02040020`), enabling both the four-channel DSP and the tweeters. **The AppleALC binary is untouched** — only the layout 93 `ConfigData` in `AppleALC.kext/Contents/Info.plist` was modified.
+   **Background**: the original fix (V1 / mod-v1) was built on AppleALC, using the full `Dsp2To4Splitter × 2 + Dsp4ChOutput` four-channel DSP of layout 93 plus layout 97's five unique verbs (pin config `02171c30` / `02171e21` / `02171f03`, plus GPIO enable `02050010` / `02040020`) to power the tweeters — informally known as "ID97". Since V1.3, AppleALC was replaced by SimpleHDA and the same configuration was migrated into its built-in database as **layout 99** (53 verbs), verified against the stock ALC285 pin topology.
 
-   Note: the system Sound settings still reporting 2 output channels is expected — the 4 routes are split by AppleALC's software DSP internally, while the upper layer only receives 2 logical stereo channels.
+   Note: the system Sound settings still reporting 2 output channels is expected — the 4 routes are split by software DSP internally, while the upper layer only receives 2 logical stereo channels.
 
 5. **GPU sensor data**
 
@@ -151,7 +151,7 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 | OpenCore | 1.0.9 |
 | macOS | Tahoe 26.7.3 (25G342) |
 
-## 修改版第一版 / Modified build v1
+## 修改版第一版 / Modified build v1（历史：AppleALC 方案，仅 V1.2 及更早版本适用）
 
 2026-12-02 发布的修改版，主要修复内置扬声器只有低音炮出声（高音不工作）的问题。完整 EFI 打包在 [Releases](../../releases) 页面的 `EFI-GU603ZM-mod-v1.zip`。
 
@@ -191,6 +191,8 @@ GU603ZM 的 AppleALC 内嵌了 93–97 五个专用布局。layout 97 虽有高�
 **回退方法**
 
 用你原来的 EFI 备份覆盖即可。若只想回退声卡改动：把 `config.plist` 的 `layout-id` 改回 97，并把 `AppleALC.kext/Contents/Info.plist` 恢复为原版（Releases 中同时提供原始 `Info.plist.original`）。
+
+   > 注：此回退仅适用于仍使用 AppleALC 的 V1.2 及更早版本；V1.3+ 已改用 SimpleHDA + layout 99，不适用。
 
 ## Screenshots
 
@@ -285,17 +287,16 @@ Disable **Secure Boot**.
 | DisplayBrightness | v0.0.45 |
 | AMFIAnchor | v0.1.2 |
 | AMFIAnchorInjector | v1.0 |
-| WhateverXe | v0.8.6 |
-| AppleALC | v1.9.8 — 1.9.8-GU603ZM-alc285-tahoe (Yuuenn fork, layout 93, tweeter GPIO verbs added to ConfigData) |
+| WhateverXe | v0.9.0 |
 | IntelSSTDMIC | v1.0.3 |
-| SimpleHDA | v1.0.3 |
+| SimpleHDA | v1.0.4 — GU603ZM ALC285, layout 99 (four-speaker / ex-"ID97" scheme) |
 | HWPRequestFix | v0.3.0 — 12700H (6P+8E) |
 | CpuTopologyRebuild | v2.0.4 |
 | CpuTscSync | v1.1.3 |
 | IntelBluetoothFirmware | v2.5.2 |
 | BlueToolFixup | v2.7.3 |
-| BTLEAdvFixup | v0.9.8 |
-| ForbiddenItlwm | v0.7.0 a4 |
+| BTLEAdvFixup | v0.9.14 |
+| ForbiddenItlwm | v0.8.0 |
 | NVMeFix | v1.1.4 |
 | RestrictEvents | v1.1.7 |
 | IntelPower | v0.1.0 — IntelPower + IORegistry publish |
