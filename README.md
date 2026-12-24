@@ -1,8 +1,11 @@
 # Rog-Zephyrus-M16-GU603ZM-Hackintosh
 
-**ASUS ROG Zephyrus M16 (2022) GU603ZM — Hackintosh EFI**
+**ASUS ROG Zephyrus M16 (2022) GU603ZM / 幻16 2022 — Hackintosh EFI · V2.0**
 
-适用于 ASUS ROG Zephyrus M16（2022，GU603ZM）的黑苹果 EFI 文件夹。
+适用于 ASUS ROG Zephyrus M16（2022，GU603ZM：i7-12700H · Intel Iris Xe 96EU · RTX 3060 Laptop 6GB）的黑苹果 EFI。
+
+> **V2.0 是跨度最大的一版**：Intel 核显从 WhateverXe（Metal 2）换成 **XeGfx 0.2.2-beta.1（Metal 4）**；声卡改用 **IOAudioHDA 2.0.0**（免 layout-id，自动识别）；**睡眠全链路打通**；显卡传感器升级 **SMCNvidiaGPU 2.6.2**；独显驱动 **NullMoth NVIDIA 3.4.1** 双卡 Metal 4。
+> 完整更新日志见 [Releases · v2.0](../../releases/tag/v2.0)，EFI 下载见 [Releases](../../releases)。
 
 如果这个 EFI 对你有帮助，请给这个项目点个 Star。
 
@@ -10,137 +13,124 @@
 
 ## 简介
 
-此存储库包含 ROG Zephyrus M16 (2022) GU603ZM Hackintosh 的 EFI 文件夹。
-
-- 此 EFI 文件夹基于 **OpenCore 1.0.9** 和 **macOS Tahoe 26.7.3 (25G342)**。
-- 专门为 ROG Zephyrus M16 (2022) GU603ZM 设计，也可用于硬件类似的其他笔记本电脑。
-- 此 EFI 文件夹仅用于教育目的。对于使用过程中造成的任何设备损坏，作者概不负责。使用前请先阅读 OpenCore 文档。
+- 基于 **OpenCore 1.0.8 RELEASE** 和 **macOS Tahoe 26.7.3 (25G342)**。
+- 专为 ROG Zephyrus M16 (2022) GU603ZM 调校，硬件相近的笔记本可参考，但不保证通用。
+- 仅用于学习 / 研究目的。使用造成的任何设备损坏，作者概不负责；使用前请阅读 OpenCore 文档。
+- **三码已清空**：`SystemSerialNumber` / `MLB` / `SystemUUID` / `ROM` 全部为空，`PlatformInfo → Automatic = true`，首次启动由 OpenCore 自动生成专属三码，不泄露任何个人信息。
 
 ### 功能与改动说明
 
-1. **rog-v25-package 驱动包**
+1. **Intel 核显：XeGfx 0.2.2-beta.1 —— 从 Metal 2 升级到 Metal 4**
 
-   包含三个经过修改的驱动：`AsusWmi.kext`、`IntelPower.kext`、`SMCNvidiaGPU.kext`，以便让 iStat Menus 正常显示数据。
+   V2.0 最大的亮点。核显驱动由 V1.4 的 WhateverXe 0.9.0 整体换代成 **XeGfx**（Linux i915 跑在 macOS 内核的 LinuxKPI 上 + Mesa ANV + NullMoth Metal 插件 / 着色器翻译器）：
 
-2. **ROGcontrol 控制中心**
+   - **Metal 支持：Metal 2 → Metal 4**。本机系统信息显示 `Intel Xe Graphics`，**Metal 4**，动态显存 18432 MB，内置屏 1920×1200@165Hz，ARGB8888 24 位。
+   - 视频引擎：H.264 / HEVC (Main, Main 10) / VP9 / AV1 硬解；H.264 / HEVC (8/10bit) 硬编码。
+   - 显示：全刷新率 / 亮度 / 夜览 / 色彩配置 / HiDPI（可选）/ PSR1/DC5/DC6 面板省电。
+   - **原作者**：`rodgod-rr` —— 项目地址：**<https://github.com/rodgod-rr/XeGfx-intel-drivers>**（*XeGfx Intel Graphics Driver for macOS*；上游 WTLIntelGfx / xegfx-g15-5530）。本项目只是使用者并致谢。
+   - **EFI 里只有 `XeGfxWebKit.kext 1.0.0`**（OpenCore 侧引导器 + Safari GPU 进程放行）。真正的驱动 **必须另装系统盘包**：`XeGfx 0.2.2-beta.1` 会把 `XeGfx.kext`、`XeGfxAccel.kext`、`XeGfxIntelFB.kext`、`XeGfxAGDC.kext` 装进 `/Library/Extensions/`，把 `NVMTLDriverXe.bundle`、`nvmtl-xe/` 装进 `/Library/GPUBundles/`。**只换 EFI 不装它，核显无加速！**
+   - EFI 通过 `device-id=FFFF0000` 把核显喂给 XeGfx（XeGfx 只匹配这个假 ID），boot-args：`-xegfxteste xegfxboot=1 -xefbsleep`（+ `-allow3d -disablegfxfirmware`）。
+   - **不要同时启用 WhateverXe / WhateverGreen / NootedBlue**；更换驱动后首次启动会编译着色器（较慢），之后走磁盘缓存；驱动加载时不要跑 `spindump` / `stackshot`。
 
-   经过修改后适配 12700H，并增加了键盘神光同步、键盘呼吸颜色等功能（原版只有单一颜色，只能调节亮度，无法调节颜色）。它基于 MHelper-0.3.1（<https://github.com/FranciumOS-org/MHelper>）与 RogControl 0.6.0（*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*，原版仅支持 AMD CPU，<https://github.com/thanhnndev/rog-control-macos>）合并修改而成。ROGcontrol 已重新打包，加入中文语言包和内置扬声器与耳机的自动切换界面，并已通过认证。传感器部分使用 WorkBuddy 修改的 `AsusWmi.kext`，电源部分使用 12700H 专用的 `IntelPower.kext` 修改版。
+   ![Intel Xe Graphics — Metal 4](<截屏2026-12-25 02.44.31.png>)
 
-3. **麦克风驱动适配**
+2. **NVIDIA RTX 3060 Laptop（Ampere / GA106）：NullMoth NVIDIA 3.4.1**
 
-   修改了 `IntelSSTDMIC.kext`，使其适配 Alder Lake（第 12 代）平台。
+   - **Metal 4** 加速（Apple AIR → SPIR-V → NVK / NAK），6 GB GDDR6。
+   - 驱动组成：`NVRM` / `NVAccel` / `NVRMFB` / `NVRMAGDC` 3.4.1，装在系统盘 `/Library/Extensions/`，通过 AuxKC 加载，**不在 EFI 里注入 NVRM**；同时提供 OpenGL（GL-on-Metal）、OpenCL、Core Image、Core ML。
+   - EFI 侧配套：`NMTrust.kext 1.0.0`（保持代码签名开启，只放行 NullMoth 驱动文件）+ `AMFIPass.kext 1.4.1` + `amfi=0x80` + `amfi_get_out_of_my_way=0x1`；`NullMothSafe.efi` 提供救砖菜单（「Remove NVIDIA driver」/「Start once without NVIDIA driver」）。
+   - NV boot-args：`nvfb=1 nvaccel=1 nvfbheads=4 gfxrst=4 -nvrmnoflip -nvkmsnosmooth nvrtd3=1 nvrmaspm=1 nvrmacpibl=1 nvfbhidpi=1`。
+   - 与核显原生双 GPU 共存：核显输出画面，独显跑计算/游戏，独显空闲进 GC6、播放视频不唤醒独显（详见 XeGfx 项目说明）。
 
-4. **专用声卡方案（四个扬声器修复）**
+3. **完美睡眠（S0ix / Modern Standby 全链路）**
 
-   本机使用 ROG Zephyrus M16 (GU603ZM) 专用声卡方案：`SimpleHDA.kext 1.0.4` 配合 `layout-id = 99`（声卡路径 `PciRoot(0x0)/Pci(0x1F,0x3)`）。内置四个扬声器（2 个高音 + 2 个低音炮）全部正常工作，插入耳机后声音会自动切换到耳机。**`layout-id = 99` 必须保留**——SimpleHDA 靠它在内置配置库中匹配本机方案，删掉会导致声卡失效。
+   - `S0ixStandby.kext 0.10.23` + `SSDT-DEEPIDLE.aml`（`_SB.LPS0` / `_GPE.LXEN`）+ boot-args `-xefbsleep -s0ixacnortc -s0ixd3 darkwake=0`。
+   - 屏幕：XeGfx 的 `-xefbsleep` 接管 framebuffer 断电 / 恢复，合盖息屏、开盖亮屏不黑屏。
+   - 独显休眠：`HybridPM.kext 1.0.0` + `AsusPlatform.kext 0.3.4`（AsusWmi + StrixDgpuGate / Claim / AccelHold）睡眠时给 RTX 3060 下电，配合 `nvrtd3=1 nvrmaspm=1 nvrmacpibl=1` 空闲进 RTD3（PCIe 降 Gen1、功耗个位数）。
+   - 电池：`SSDT-BATFULL-GU603ZM.aml`（BAT0 满电校准，避免 100% 后反复充放）+ `SMCBatteryManager.kext 1.3.9`。
+   - 结果：合盖 / 手动睡眠正常进低功耗，独显不再空转耗电，开盖 / 按键即唤醒，无睡死、无 30 秒黑屏。
 
-   **方案来历**：早年（V1 / mod-v1）在 AppleALC 上做四喇叭修复时，以 layout 93 完整的 `Dsp2To4Splitter × 2 + Dsp4ChOutput` 四声道 DSP 为底子，补入 layout 97 独有的 5 条 verb（引脚配置 `02171c30` / `02171e21` / `02171f03`，以及 GPIO 使能 `02050010` / `02040020`）打开高音功放，圈内习惯把这套方案称作「ID97」。V1.3 起移除 AppleALC、改用 SimpleHDA，把这套配置整体迁入其内置配置库并重新编号为 **layout 99**（共 53 条 verb），已按本机 ALC285 原始针脚拓扑逐项核对无误。
+4. **声卡：IOAudioHDA 2.0.0 —— 不再需要添加声卡 ID（layout-id）**
 
-   注：系统「声音设置」中仍显示内建输出为 2 声道属正常现象——4 路由软件 DSP 在底层拆分，上层只交付 2 路逻辑立体声。
+   - 直接驱动 Intel HDA 控制器（匹配 `0x8086` HDA 类设备），启动时自动探测 ALC285 与四喇叭（2 高音 + 2 低音炮）拓扑。
+   - **旧版 SimpleHDA / AppleALC 的 `layout-id = 99`（早期 93/97）已从 DeviceProperties 删除**，不填也能四喇叭全响、耳机热插拔自动切换、麦克风正常。
+   - 系统「声音」里内建输出显示 2 声道属正常：4 路由软件 DSP 在底层拆分，上层只交付 2 路逻辑立体声。
 
-5. **显卡传感器数据**
+5. **显卡传感器：SMCNvidiaGPU 2.6.2 —— iStat Menus 映射**
 
-   `SMCNvidiaGPU` 为修改版，已升级到 2.5 版本，使 iStat Menus 能够正常读取数据。修改前风扇转速不显示、功耗等数据也不正确，原版应该是为桌面平台设计的。
+   - 内置 **MacBookPro16,2 与 MacBookPro16,1** 两套机型的注入信息（本 EFI SMBIOS 为 MacBookPro16,2）。
+   - SMC 键：`TG0D/TG0P/TG0d/TG0p`（GPU 温度）、`F2Ac/F3Ac`（GPU 双风扇转速）、`F2Mn/F2Mx/F2ID` 等风扇上下限与名称、`F0Ac/F1Ac`（CPU 风扇）、`TC0P…CUS1`（CPU 温度别名）、`PCPR/PCPT/PSTR/PGTR`（功率）。
+   - 写入 GPU 加速器节点 `PerformanceStatistics`：`Core Clock(MHz)`、`Memory Clock(MHz)`、`Device Utilization %`、`Fan Speed(RPM)`、`Fan Speed(%)`、`Total Power(W)`、`vramUsedBytes`。
+   - sysctl：`kern.nvgpustate / nvgpumodel / nvgputemp / nvgpupower / nvgpufan / nvgutil / nvgvramused / nvgvramtotal / nvggpcclk / nvgdramclk / nvgpstate / nvgpulayoutsrc` 等。
+   - 内置 2.5.4 – 3.2 共 16 张 NVRM 绑定表；本机 3.4.1 走「读盘自动解析」（`nvsmcauto`）。实测读数：57°C / 10335 mW / 3200 RPM。
 
-6. **雷电设备支持**
+6. **Intel 无线网卡 AX211：ForbiddenItlwm 0.8.0（Wi-Fi 6E + AirDrop）**
 
-   添加雷电设备注入属性，让雷电设备正常工作。已在终端中确认，但没有雷电设备可供测试（有待验证）。
+   - `ForbiddenItlwm 0.8.0` + `BTLEAdvFixup 0.9.15` + `IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.3`，走 macOS 原生 Wi-Fi 栈，不需要改系统 Apple Wi-Fi。
+   - Wi-Fi 2.4/5GHz（实测 802.11ac 160MHz、PHY 1732 Mbps）；AirDrop / AWDL、Handoff、通用剪贴板、iMessage 推送、接力相机（`llw0`）、iPhone 个人热点接力。
+   - boot-args 已带 `-btleadv`（必需）。**不要同时加载 AirportItlwm；不要启用 IntelBTPatcher（会 panic，已移除）；不要套用 OCLP Modern Wireless 补丁。**
 
-7. **键盘与触控板**
+7. **有线网卡：Realtek RTL8125 2.5GbE**
 
-   键盘和触控板工作正常。已在 DeviceProperties 中添加触控板设备属性；如果不添加，触控板将无法工作。
+   - 不是 Intel。`Kernel → Patch` 保留 **29 条 `com.apple.driver.AppleEthernetRL` 二进制补丁**（laobamac）：保留硬件 MAC、关闭 AVB 强制 legacy 4DW 队列、legacy 中断、按 Device ID 区分 RTL8125/8126/8127、DMA 段 4 KiB 约束等，Tahoe 26 下原生驱动直接可用；`RTL812xLucy.kext` 仅保留文件、未启用。
 
-8. **键盘快捷键**
+8. **ROGcontrol 控制中心**
 
-   快捷键已实现：F1–F5 与 M1–M4 已验证，F6–F12 尚未验证。
+   - 经过修改后适配 12700H，并增加了键盘神光同步、键盘呼吸颜色等功能（原版只有单一颜色，只能调节亮度，无法调节颜色）。它基于 MHelper-0.3.1（<https://github.com/FranciumOS-org/MHelper>）与 RogControl 0.6.0（*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*，原版仅支持 AMD CPU，<https://github.com/thanhnndev/rog-control-macos>）合并修改而成。ROGcontrol 已重新打包，加入中文语言包和内置扬声器与耳机的自动切换界面，并已通过认证。传感器部分使用修改的 `AsusPlatform.kext`（内含 AsusWmi），电源部分使用 12700H 专用的 `IntelPowerMSR.kext`。
 
-9. **kext 加载顺序**
+9. **键盘、触控板与快捷键**
 
-   请勿更改 kext 的加载顺序，否则可能会出现各种问题。
+   - `VoodooI2C 2.9.1` + `VoodooI2CHID`；`BrightnessKeys.kext` 处理亮度快捷键；触控板可用。
+   - 快捷键：F1–F5 与 M1–M4 已验证，F6–F12 尚未验证。
 
-10. **睿频显示**
+10. **雷电 / USB4 与其它**
 
-    `HWPRequestFix-0.3.0-12700H` 为 12700H 专用，最大睿频显示为 4.7 GHz（P 核）/ 3.5 GHz（E 核），读数正常。
+    - `OpenUSB4.kext 0.8.0` 提供雷电 / USB4 支持（已在终端确认，但没有雷电设备可实测，待验证）。
+    - `CpuTopologyRebuild 2.0.4`、`ForgedInvariant 1.5.0` 处理 12700H 大小核拓扑与机型伪装兼容；`Applessd.kext 1.1` 处理 M.2 NVMe。
+    - OpenCore 引导与工具：`OpenCanopy.efi`（BsxM1 主题 + 中文标签）、`HfsPlus.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`apfs_aligned.efi`、`NullMothSafe.efi`。
 
-11. **WhateverXe 签名依赖**
+11. **kext 加载顺序**
 
-    `AMFIAnchor.kext` 与 `AMFIAnchorInjector.kext` 是 WhateverXe 正常工作所必需的数字签名组件。进入系统后请安装 `WhateverXe-Graphics-0.4.5.pkg`，否则 WhateverXe 无法工作。
+    请勿更改 kext 的加载顺序，否则可能会出现各种问题。
 
 12. **Windows 下的模式切换**
 
-    在 Windows 系统下切换为混合模式，进入 macOS 后默认使用 Intel 显卡，安装驱动包后显示正常。
+    在 Windows 系统下切换为混合模式（或确保独显未独占输出）后再进 macOS，核显输出 + 独显加速双卡都正常。
 
-13. **睡眠功能**
+### V1.4 → V2.0 主要变化
 
-    睡眠功能尚未完善：混合模式下睡眠正常，但独显模式下无法真正省电，风扇仍然会转。
+| 项目 | V1.4 | V2.0 |
+|---|---|---|
+| Intel 核显 | WhateverXe 0.9.0（Metal 2） | **XeGfx 0.2.2-beta.1（Metal 4）** |
+| 声卡 | SimpleHDA 1.0.4 + `layout-id=99` | **IOAudioHDA 2.0.0**（免 layout-id，自动识别 ALC285 四喇叭） |
+| 睡眠 | 独显模式不省电 | **S0ixStandby 0.10.23 + SSDT-DEEPIDLE + `-xefbsleep -s0ix*`** 全链路 |
+| 独显传感器 | SMCNvidiaGPU 2.5.1 | **SMCNvidiaGPU 2.6.2**（含 16,2 / 16,1 注入） |
+| 独显驱动 | NullMoth 3.x | **NullMoth NVIDIA 3.4.1**（Metal 4） |
+| 平台 / 电源 | AsusWmi 0.3.5 + StrixDgpuGate 0.2.12 | **AsusPlatform 0.3.4**、**HybridPM 1.0.0**、**ForgedInvariant 1.5.0** |
+| 签名 / 安全 | AMFIAnchor ×2，AMFIPass 禁用 | **NMTrust 1.0.0** 放行驱动，**AMFIPass 1.4.1** 重新启用 |
+| 蓝牙 / 无线 | IntelBluetoothFirmware 2.5.2 · BTLEAdvFixup 0.9.14 | **2.5.4** · **0.9.15** · ForbiddenItlwm 0.8.0 |
+| ACPI | 12 个 | 10 个：新增 **SSDT-BUS0**、**SSDT-DEEPIDLE**、**SSDT-BATFULL**；裁掉 DSDT / ALS0 / PNLF / SBUS / TcssTBT4 |
+| DeviceProperties | 8 组 | 仅 3 组：`acpi-wake-type`、`controller-polling`、核显 `device-id=FFFF0000` |
 
 ---
 
 ## Introduction (English)
 
-This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM Hackintosh.
+**ASUS ROG Zephyrus M16 (2022) GU603ZM — Hackintosh EFI · V2.0**
 
-- This EFI folder is based on **OpenCore 1.0.9** and **macOS Tahoe 26.7.3 (25G342)**.
-- It is designed specifically for the ROG Zephyrus M16 (2022) GU603ZM, but should also work on other laptops with similar hardware.
-- This EFI folder is for educational purposes only. I am not responsible for any damage to your device. Please read the OpenCore documentation before using it.
+This repository contains the OpenCore EFI folder for the ASUS ROG Zephyrus M16 (2022) GU603ZM (i7-12700H, Intel Iris Xe 96EU, RTX 3060 Laptop 6GB) running macOS 26.7.3 Tahoe. It is designed for this laptop only; use at your own risk.
 
-### Features and changes
+Highlights of V2.0:
 
-1. **rog-v25-package**
+- **Intel iGPU — XeGfx 0.2.2-beta.1, Metal 4** (upgraded from WhateverXe / Metal 2). Linux i915 on LinuxKPI + Mesa ANV + NullMoth's Metal plugin/translator. Original project by **rodgod-rr**: <https://github.com/rodgod-rr/XeGfx-intel-drivers>. Only `XeGfxWebKit.kext` is in the EFI; the driver itself **must be installed into `/Library/Extensions` + `/Library/GPUBundles` from the upstream package**.
+- **dGPU — NullMoth NVIDIA 3.4.1** (RTX 3060 Laptop, Metal 4, system-disk kexts + `NMTrust` + `AMFIPass` + `NullMothSafe.efi`).
+- **Sleep fully working** — `S0ixStandby` + `SSDT-DEEPIDLE` + `SSDT-BATFULL`, `HybridPM` + `AsusPlatform` dGPU gating, `nvrtd3/nvrmaspm/nvrmacpibl`.
+- **Audio — IOAudioHDA 2.0.0** auto-detects ALC285 and the 4-speaker layout; **no `layout-id` needed anymore**.
+- **GPU sensors — SMCNvidiaGPU 2.6.2** for iStat Menus (MacBookPro16,2 & MacBookPro16,1 injection).
+- **Wi-Fi/BT — ForbiddenItlwm 0.8.0 + BTLEAdvFixup 0.9.15** (AX211, Wi-Fi 6E + AirDrop); Ethernet RTL8125 via 29 `AppleEthernetRL` patches.
+- **Three codes cleared**: serial / MLB / UUID / ROM are empty and `PlatformInfo → Automatic = true`; OpenCore generates a unique set on first boot.
 
-   Includes three modified drivers: `AsusWmi.kext`, `IntelPower.kext`, and `SMCNvidiaGPU.kext`, so that iStat Menus displays data correctly.
-
-2. **ROGcontrol**
-
-   Modified for the 12700H, with added keyboard Aura Sync and breathing-color effects (the original only had a single color with adjustable brightness, but no color control). It is based on a merge of MHelper-0.3.1 (<https://github.com/FranciumOS-org/MHelper>) and RogControl 0.6.0 (*ROG Control for macOS on the ASUS ROG Zephyrus G14 (GA403WM)*, originally AMD-only, <https://github.com/thanhnndev/rog-control-macos>). ROGcontrol has been repackaged with a Chinese language pack and an interface for automatically switching between the built-in speakers and headphones, and has been successfully notarized. Sensors use WorkBuddy's modified `AsusWmi.kext`, and power management uses the 12700H-specific modified `IntelPower.kext`.
-
-3. **Microphone driver**
-
-   Modified `IntelSSTDMIC.kext` for the Alder Lake (12th-generation) platform.
-
-4. **Dedicated audio scheme (four-speaker fix)**
-
-   This machine uses `SimpleHDA.kext 1.0.4` with `layout-id = 99` (audio path `PciRoot(0x0)/Pci(0x1F,0x3)`). All four built-in speakers (2 tweeters + 2 dual-force woofers) work correctly, and audio switches to the headphones when plugged in. **Keep `layout-id = 99`** — SimpleHDA uses it to select the built-in configuration for this machine; removing it breaks audio.
-
-   **Background**: the original fix (V1 / mod-v1) was built on AppleALC, using the full `Dsp2To4Splitter × 2 + Dsp4ChOutput` four-channel DSP of layout 93 plus layout 97's five unique verbs (pin config `02171c30` / `02171e21` / `02171f03`, plus GPIO enable `02050010` / `02040020`) to power the tweeters — informally known as "ID97". Since V1.3, AppleALC was replaced by SimpleHDA and the same configuration was migrated into its built-in database as **layout 99** (53 verbs), verified against the stock ALC285 pin topology.
-
-   Note: the system Sound settings still reporting 2 output channels is expected — the 4 routes are split by software DSP internally, while the upper layer only receives 2 logical stereo channels.
-
-5. **GPU sensor data**
-
-   `SMCNvidiaGPU` is a modified version upgraded to 2.5 so that iStat Menus can read data correctly. Before the modification, the fan speed was not displayed and power readings were wrong; the original version appears to be designed for desktop machines.
-
-6. **Thunderbolt support**
-
-   Added Thunderbolt device injection properties to make Thunderbolt devices work. Confirmed in the terminal, but untested with an actual Thunderbolt device (to be verified).
-
-7. **Keyboard and trackpad**
-
-   The keyboard and trackpad work correctly, with trackpad device properties added to DeviceProperties — without them, the trackpad would not work.
-
-8. **Keyboard shortcuts**
-
-   Shortcuts are implemented: F1–F5 and M1–M4 are verified; F6–F12 are not yet verified.
-
-9. **Kext load order**
-
-   Do not change the kext load order, or you may run into various issues.
-
-10. **Turbo frequency display**
-
-    `HWPRequestFix-0.3.0-12700H` is specific to the 12700H; the maximum turbo frequency is displayed correctly as 4.7 GHz (P-cores) / 3.5 GHz (E-cores).
-
-11. **WhateverXe signature dependency**
-
-    `AMFIAnchor.kext` and `AMFIAnchorInjector.kext` provide the code signature required for WhateverXe to work. After booting into the system, install `WhateverXe-Graphics-0.4.5.pkg`, otherwise WhateverXe will not work.
-
-12. **Mode switching in Windows**
-
-    Switch to hybrid mode in Windows; macOS then boots with Intel graphics, and the display works correctly after installing the driver package.
-
-13. **Sleep**
-
-    Sleep is not fully working: it behaves correctly in hybrid mode, but in dGPU mode the machine does not really save power and the fans keep spinning.
+The EFI is for educational purposes only. The author is not responsible for any damage. Read the OpenCore documentation first.
 
 ---
 
@@ -148,55 +138,17 @@ This repository contains the EFI folder for the ROG Zephyrus M16 (2022) GU603ZM 
 
 | Item | Version |
 | --- | --- |
-| OpenCore | 1.0.9 |
+| OpenCore | 1.0.8 RELEASE |
 | macOS | Tahoe 26.7.3 (25G342) |
-
-## 修改版第一版 / Modified build v1（历史：AppleALC 方案，仅 V1.2 及更早版本适用）
-
-2026-12-02 发布的修改版，主要修复内置扬声器只有低音炮出声（高音不工作）的问题。完整 EFI 打包在 [Releases](../../releases) 页面的 `EFI-GU603ZM-mod-v1.zip`。
-
-**改动内容**
-
-| 文件 | 改动 |
-| --- | --- |
-| `EFI/OC/config.plist` | `DeviceProperties → PciRoot(0x0)/Pci(0x1F,0x3)` 的 `layout-id`：97 → **93** |
-| `EFI/OC/Kexts/AppleALC.kext/Contents/Info.plist` | `HDAConfigDefault` 中 CodecID `283902597` / LayoutID `93` 条目的 `ConfigData`，补入 5 条 verb |
-| 其他文件 | 未改动；AppleALC 二进制与其他所有 kext 均为原版 |
-
-**补入的 5 条 verb（追加/替换到 layout 93 的 ConfigData）**
-
-```
-02171c30   引脚配置：nid 0x21
-02171e21   引脚配置：nid 0x21
-02171f03   引脚配置：nid 0x21
-02050010   GPIO 使能：打开高音功放
-02040020   GPIO 使能：打开高音功放
-```
-
-**技术背景**
-
-GU603ZM 的 AppleALC 内嵌了 93–97 五个专用布局。layout 97 虽有高音 GPIO 使能，但其 `IntSpeaker` 路径为空，只有 2 声道；layout 93 有完整的四声道 DSP，但缺高音使能。本修改版将两者合并到 93：保留 93 的 `Dsp2To4Splitter × 2 + Dsp4ChOutput` DSP，补入 97 的高音 verb。系统仍显示 2 声道是正常的，4 路是软件 DSP 底层拆分的结果。
-
-**安装方法**
-
-1. 下载 Releases 中的 `EFI-GU603ZM-mod-v1.zip`。
-2. 解压后把 `EFI` 文件夹复制到 macOS 的 EFI 分区（建议先备份原 EFI）。
-3. 重启，进入「系统设置 → 声音」，确认内建输出正常，逐个试四个扬声器。
-4. 插入耳机确认自动切换。
-
-**三码与隐私说明**
-
-发布包中的序列号、主板序列号（MLB）、UUID 与网卡 ROM 已全部清空，`PlatformInfo → Automatic` 设为 `true`。首次开机时 OpenCore 会为你的机器自动生成专属三码，无需手动填写，也不会泄露原作者的机器信息。
-
-**回退方法**
-
-用你原来的 EFI 备份覆盖即可。若只想回退声卡改动：把 `config.plist` 的 `layout-id` 改回 97，并把 `AppleALC.kext/Contents/Info.plist` 恢复为原版（Releases 中同时提供原始 `Info.plist.original`）。
-
-   > 注：此回退仅适用于仍使用 AppleALC 的 V1.2 及更早版本；V1.3+ 已改用 SimpleHDA + layout 99，不适用。
+| SMBIOS | MacBookPro16,2 |
 
 ## Screenshots
 
-以下截图均来自实机（ROG Zephyrus M16 2022 / GU603ZM），展示 EFI 在 macOS 下的实际运行情况。
+以下截图均来自实机（ROG Zephyrus M16 2022 / GU603ZM）。
+
+### Intel 核显（Metal 4）
+
+![Intel Xe Graphics — Metal 4](<截屏2026-12-25 02.44.31.png>)
 
 ### 系统概览
 
@@ -232,96 +184,120 @@ GU603ZM 的 AppleALC 内嵌了 93–97 五个专用布局。layout 97 虽有高�
 | Item | Specification |
 | --- | --- |
 | Model | ROG Zephyrus M16 (2022) GU603ZM |
-| CPU | Intel Core i7-12700H |
-| GPU | Intel Iris Xe Graphics (96EU) |
+| CPU | Intel Core i7-12700H (6P + 8E) |
+| iGPU | Intel Iris Xe Graphics (Alder Lake-H, 96EU) — XeGfx, Metal 4 |
+| dGPU | NVIDIA GeForce RTX 3060 Laptop GPU (Ampere, 6 GB GDDR6) — NullMoth, Metal 4 |
 | RAM | 24 GB 4800 MHz DDR5 |
+| Display | 16" 1920×1200 WUXGA 165 Hz |
 | Storage (Windows 11) | 1 TB NVMe SSD (Samsung 980 PRO 1 TB) |
 | Storage (macOS) | 512 GB NVMe SSD Micron_3400_MTFDKBA512TFH |
-| Audio codec | Realtek ALC285 |
-| Ethernet | Realtek RTL8125 |
-| Wi-Fi / Bluetooth | Intel Wi-Fi 6 AX211 160 MHz |
+| Audio codec | Realtek ALC285 (4 speakers: 2 tweeters + 2 woofers) |
+| Ethernet | Realtek RTL8125 2.5GbE |
+| Wi-Fi / Bluetooth | Intel Wi-Fi 6E AX211 160 MHz |
 | BIOS version | Latest |
 | macOS version | Tahoe 26.7.3 (25G342) |
 
 ## What works
 
-- [x] Intel Iris Xe Graphics (96EU)
-- [x] Audio (ALC285)
-- [x] Ethernet (RTL8125)
-- [x] Wi-Fi (ForbiddenItlwm)
-- [x] Bluetooth
-- [x] USB ports (all ports mapped)
+- [x] Intel Iris Xe Graphics (96EU) — XeGfx, **Metal 4**
+- [x] NVIDIA GeForce RTX 3060 Laptop GPU — NullMoth, **Metal 4**
+- [x] Sleep / wake (S0ix)
+- [x] Audio (ALC285, 4 speakers + headphone auto-switch, no layout-id)
+- [x] Ethernet (RTL8125 2.5GbE)
+- [x] Wi-Fi (ForbiddenItlwm) + Bluetooth
+- [x] AirDrop / Handoff / Instant Hotspot
+- [x] USB ports
 - [x] Battery status
 - [x] Brightness control
 - [x] Trackpad
 - [x] Webcam
 - [x] Microphone
-- [x] Type-C
+- [x] Type-C / USB4
 - [x] SD card
 - [x] iMessage, FaceTime, App Store, iCloud
+- [x] GPU sensors in iStat Menus
 
 ## What doesn't work
 
-- [ ] HDMI (fixable later)
-- [ ] Sleep / wake
+- [ ] HDMI output (not verified yet)
 
 ## BIOS settings
 
-Disable **Secure Boot**.
+Disable **Secure Boot** (and keep the GPU in hybrid mode if you switch to Windows).
 
 ## Installation
 
-1. Create a bootable USB with OpenCore.
-2. Clone this repository to your EFI folder.
-3. Generate your own SMBIOS (MacBookPro16,1) using GenSMBIOS and replace it in `config.plist`, or simply use OCAT to generate one. **Note:** the published EFI has all serial numbers, MLB, UUID and ROM cleared with `PlatformInfo → Automatic = true`, so OpenCore generates a unique set of three codes automatically on first boot — no manual entry needed and no personal data from the author is included.
-4. Boot from the USB and install macOS.
-5. After installation, mount the EFI partition of the SSD and copy the EFI folder from the USB to the SSD.
-6. Reboot and enjoy your Hackintosh!
+1. Download the latest `EFI-GU603ZM-v2.0.zip` from [Releases](../../releases) and unzip it.
+2. **Install the system-disk drivers first** (they are NOT inside the EFI):
+   - **XeGfx 0.2.2-beta.1**: get the package from <https://github.com/rodgod-rr/XeGfx-intel-drivers/releases>, then follow its `INSTALL.md` (`sudo bash instalar.sh ensaio` → `sudo ADHOC=1 bash instalar.sh instalar`; undo with `sudo bash instalar.sh voltar`).
+   - **NullMoth NVIDIA 3.4.1**: verify `/Library/Extensions/NVRM`, `NVAccel`, `NVRMFB`, `NVRMAGDC` are 3.4.1 (this EFI is tuned for 3.4.1).
+3. Mount the ESP, **back up your existing EFI folder**, then copy the unzipped `EFI` folder onto the ESP (replace).
+4. Reboot (first boot after changing drivers may compile shaders and feel slow; Reset NVRAM if needed).
+5. Verify:
+   - Graphics: System Information → Graphics/Displays shows `Intel Xe Graphics` (Metal 4) + `NVIDIA GeForce RTX 3060 Laptop GPU` (Metal 4).
+   - Audio: all four speakers play; headphones auto-switch.
+   - Wireless: Wi-Fi + AirDrop.
+   - Sensors: `sysctl kern.nvgputemp kern.nvgpupower kern.nvgpufan`, iStat shows GPU temp/fans/power.
+   - Sleep: close lid → fans stop → open lid → screen wakes.
 
-## Kexts used
+## Rollback
 
-| Kext | Version / note |
-| --- | --- |
-| Lilu | v1.7.3 |
-| VirtualSMC | v1.3.9 |
-| DisplayBrightness | v0.0.45 |
-| AMFIAnchor | v0.1.2 |
-| AMFIAnchorInjector | v1.0 |
-| WhateverXe | v0.9.0 |
-| IntelSSTDMIC | v1.0.3 |
-| SimpleHDA | v1.0.4 — GU603ZM ALC285, layout 99 (four-speaker / ex-"ID97" scheme) |
-| HWPRequestFix | v0.3.0 — 12700H (6P+8E) |
-| CpuTopologyRebuild | v2.0.4 |
-| CpuTscSync | v1.1.3 |
-| IntelBluetoothFirmware | v2.5.2 |
-| BlueToolFixup | v2.7.3 |
-| BTLEAdvFixup | v0.9.14 |
-| ForbiddenItlwm | v0.8.0 |
-| NVMeFix | v1.1.4 |
-| RestrictEvents | v1.1.7 |
-| IntelPower | v0.1.0 — IntelPower + IORegistry publish |
-| SMCBatteryManager | v1.3.9 |
-| SMCLightSensor | v1.3.9 |
-| SMCNvidiaGPU | v2.5 — SMCNvidiaGPU + IORegistry publish |
-| SMCProcessor | v1.3.9 |
-| SMCSuperIO | v1.3.9 |
-| VoodooI2C | For ROG Zephyrus M16 (2022) GU603ZM |
-| VoodooI2CHID | — |
-| VoodooPS2Controller | — |
-| AsusWmi | v0.3.1 — AsusWmi + IORegistry publish |
-| AMFIPass | v1.4.1 |
-| Applessd | v1.1 — SSD controller |
+- Restore the EFI folder you backed up, or download a previous release.
+- XeGfx only: `sudo bash instalar.sh voltar` (restores the original auxiliary kernel collection).
+- dGPU problems: use `NullMothSafe.efi` in the OpenCore boot menu → “Remove NVIDIA driver” / “Start once without NVIDIA driver”.
+
+## Kexts used (V2.0)
+
+| Kext / component | Version | Location |
+| --- | --- | --- |
+| OpenCore | 1.0.8 RELEASE | EFI/OC |
+| Lilu | 1.7.3 | EFI |
+| VirtualSMC | 1.3.9 | EFI |
+| XeGfxWebKit | 1.0.0 | EFI |
+| XeGfx (system disk) | 0.2.2-beta.1 | /Library/Extensions |
+| NullMoth NVIDIA (system disk) | 3.4.1 | /Library/Extensions |
+| SMCNvidiaGPU | 2.6.2 | EFI |
+| IOAudioHDA | 2.0.0 | EFI |
+| AsusPlatform | 0.3.4 | EFI |
+| HybridPM | 1.0.0 | EFI |
+| IntelPowerMSR | 0.2.0 | EFI |
+| ForgedInvariant | 1.5.0 | EFI |
+| CpuTopologyRebuild | 2.0.4 | EFI |
+| NMTrust | 1.0.0 | EFI |
+| AMFIPass | 1.4.1 | EFI |
+| BrightnessKeys | 1.0.4 | EFI |
+| ForbiddenItlwm | 0.8.0 | EFI |
+| IntelBluetoothFirmware | 2.5.4 | EFI |
+| BlueToolFixup | 2.7.3 | EFI |
+| BTLEAdvFixup | 0.9.15 | EFI |
+| S0ixStandby | 0.10.23 | EFI |
+| OpenUSB4 | 0.8.0 | EFI |
+| Applessd | 1.1 | EFI |
+| VoodooI2C / VoodooI2CHID | 2.9.1 / 1.0 | EFI |
+| NVMeFix | 1.1.4 | EFI |
+| RestrictEvents | 1.1.7 | EFI |
+| SMCBatteryManager / SMCLightSensor | 1.3.9 | EFI |
+| RTL812xLucy | 1.1.4 (disabled) | EFI |
+| SMCProcessor / SMCSuperIO | 1.3.9 (disabled) | EFI |
+
+## Notes
+
+- Do not change the kext load order.
+- `boot-args` already include `-btleadv`, XeGfx, NullMoth and S0ix parameters; if `NVRAM → Delete` lists `boot-args`, keep it consistent.
+- `SMCNvidiaGPU` binding tables are matched to the NVRM binary; other NVRM versions fall back to on-disk parsing (sensors empty if parsing fails; harmless).
+- This EFI is only for GU603ZM (2022 幻16, i7-12700H + RTX 3060); do not use it on different hardware.
 
 ## Thanks
 
-- OpenCore
-- NULLMOTH
-- Acidanthera
-- Dortania
-- OpCore-Simplify
-- thanhnndev
-- retropineaple
-- Yuuenn
-- zzzyy678
-
-感谢 Hackintosh 社区所有人。
+- [OpenCore](https://github.com/acidanthera/OpenCorePkg) / [Acidanthera](https://github.com/acidanthera) / [Dortania](https://dortania.github.io)
+- **rodgod-rr — [XeGfx-intel-drivers](https://github.com/rodgod-rr/XeGfx-intel-drivers)**（Intel 核显 Metal 4；上游 watchthelight-labs/WTLIntelGfx、gupaixao/xegfx-g15-5530）
+- NullMoth — [nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)
+- zzzyy678 — SMCNvidiaGPU
+- retropineaple — ForbiddenItlwm
+- laobamac — AppleEthernetRL patches
+- Chris1111 — IOAudioHDA
+- labrouss — S0ixStandby
+- thanhnndev — ROG Control
+- [FranciumOS-org/MHelper](https://github.com/FranciumOS-org/MHelper)
+- Yuuenn、OpCore-Simplify
+- 感谢 Hackintosh 社区所有人。
