@@ -13,7 +13,7 @@
 
 ## 简介
 
-- 基于 **OpenCore 1.0.8 RELEASE** 和 **macOS Tahoe 26.7.3 (25G342)**。
+- 基于 **OpenCore 1.0.9 DEV（开发版）** 和 **macOS Tahoe 26.7.3 (25G342)**。
 - 专为 ROG Zephyrus M16 (2022) GU603ZM 调校，硬件相近的笔记本可参考，但不保证通用。
 - 仅用于学习 / 研究目的。使用造成的任何设备损坏，作者概不负责；使用前请阅读 OpenCore 文档。
 - **三码已清空**：`SystemSerialNumber` / `MLB` / `SystemUUID` / `ROM` 全部为空，`PlatformInfo → Automatic = true`，首次启动由 OpenCore 自动生成专属三码，不泄露任何个人信息。
@@ -138,7 +138,7 @@ The EFI is for educational purposes only. The author is not responsible for any 
 
 | Item | Version |
 | --- | --- |
-| OpenCore | 1.0.8 RELEASE |
+| OpenCore | 1.0.9 DEV（开发版） |
 | macOS | Tahoe 26.7.3 (25G342) |
 | SMBIOS | MacBookPro16,2 |
 
@@ -250,7 +250,7 @@ Disable **Secure Boot** (and keep the GPU in hybrid mode if you switch to Window
 
 | Kext / component | Version | Location |
 | --- | --- | --- |
-| OpenCore | 1.0.8 RELEASE | EFI/OC |
+| OpenCore | 1.0.9 DEV（开发版） | EFI/OC |
 | Lilu | 1.7.3 | EFI |
 | VirtualSMC | 1.3.9 | EFI |
 | XeGfxWebKit | 1.0.0 | EFI |
