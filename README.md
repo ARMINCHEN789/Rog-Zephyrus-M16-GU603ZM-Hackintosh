@@ -29,7 +29,7 @@
    - 显示：全刷新率 / 亮度 / 夜览 / 色彩配置 / HiDPI（可选）/ PSR1/DC5/DC6 面板省电。
    - **原作者**：`rodgod-rr` —— 项目地址：**<https://github.com/rodgod-rr/XeGfx-intel-drivers>**（*XeGfx Intel Graphics Driver for macOS*；上游 WTLIntelGfx / xegfx-g15-5530）。本项目只是使用者并致谢。
    - **EFI 里只有 `XeGfxWebKit.kext 1.0.0`**（OpenCore 侧引导器 + Safari GPU 进程放行）。真正的驱动 **必须另装系统盘包**：`XeGfx 0.3.1`（V2.0 首发为 0.2.2-beta.1）会把 `XeGfx.kext`、`XeGfxAccel.kext`、`XeGfxIntelFB.kext`、`XeGfxAGDC.kext` 装进 `/Library/Extensions/`，把 `NVMTLDriverXe.bundle`、`nvmtl-xe/` 装进 `/Library/GPUBundles/`。**只换 EFI 不装它，核显无加速！**
-   - EFI 通过 `device-id=FFFF0000` 把核显喂给 XeGfx（XeGfx 只匹配这个假 ID），boot-args：`-xegfxteste xegfxboot=1 -xefbsleep`（+ `-allow3d -disablegfxfirmware`）。
+   - EFI 通过 `device-id=FFFF0000` 把核显喂给 XeGfx（XeGfx 只匹配这个假 ID），boot-args：`-xegfxteste xegfxboot=1 -xefbsleep xegfxpm=1 xeintelfbpower=229376`（+ `-allow3d -disablegfxfirmware`）。
    - **不要同时启用 WhateverXe / WhateverGreen / NootedBlue**；更换驱动后首次启动会编译着色器（较慢），之后走磁盘缓存；驱动加载时不要跑 `spindump` / `stackshot`。
 
    ![Intel Xe Graphics — Metal 4](<截屏2026-12-25 02.44.31.png>)
@@ -39,14 +39,14 @@
    - **Metal 4** 加速（Apple AIR → SPIR-V → NVK / NAK），6 GB GDDR6。
    - 驱动组成：`NVRM` / `NVAccel` / `NVRMFB` / `NVRMAGDC` 3.4.1，装在系统盘 `/Library/Extensions/`，通过 AuxKC 加载，**不在 EFI 里注入 NVRM**；同时提供 OpenGL（GL-on-Metal）、OpenCL、Core Image、Core ML。
    - EFI 侧配套：`NMTrust.kext 1.0.0`（保持代码签名开启，只放行 NullMoth 驱动文件）+ `AMFIPass.kext 1.4.1` + `amfi=0x80` + `amfi_get_out_of_my_way=0x1`；`NullMothSafe.efi` 提供救砖菜单（「Remove NVIDIA driver」/「Start once without NVIDIA driver」）。
-   - NV boot-args：`nvfb=1 nvaccel=1 nvfbheads=4 gfxrst=4 -nvrmnoflip -nvkmsnosmooth nvrtd3=1 nvrmaspm=1 nvrmacpibl=1 nvfbhidpi=1`。
+   - NV boot-args：`nvfb=1 nvaccel=1 nvfbheads=4 gfxrst=4 -nvrmnoflip -nvkmsnosmooth nvrmgc6=1 nvrmaspm=1 nvrmacpibl=1 nvfbhidpi=1`。
    - 与核显原生双 GPU 共存：核显输出画面，独显跑计算/游戏，独显空闲进 GC6、播放视频不唤醒独显（详见 XeGfx 项目说明）。
 
 3. **完美睡眠（S0ix / Modern Standby 全链路）**
 
-   - `S0ixStandby.kext 0.10.23` + `SSDT-DEEPIDLE.aml`（`_SB.LPS0` / `_GPE.LXEN`）+ boot-args `-xefbsleep -s0ixacnortc -s0ixd3 darkwake=0`。
+   - `S0ixStandby.kext 0.10.23` + `SSDT-DEEPIDLE.aml`（`_SB.LPS0` / `_GPE.LXEN`）+ boot-args `-xefbsleep xegfxpm=1 -s0ixd3 xeintelfbpower=229376 -s0ixacnortc`。
    - 屏幕：XeGfx 的 `-xefbsleep` 接管 framebuffer 断电 / 恢复，合盖息屏、开盖亮屏不黑屏。
-   - 独显休眠：`HybridPM.kext 1.0.0` + `AsusPlatform.kext 0.3.4`（AsusWmi + StrixDgpuGate / Claim / AccelHold）睡眠时给 RTX 3060 下电，配合 `nvrtd3=1 nvrmaspm=1 nvrmacpibl=1` 空闲进 RTD3（PCIe 降 Gen1、功耗个位数）。
+   - 独显休眠：`HybridPM.kext 1.0.0` + `AsusPlatform.kext 0.3.4`（AsusWmi + StrixDgpuGate / Claim / AccelHold）睡眠时给 RTX 3060 下电，配合 `nvrmgc6=1 nvrmaspm=1 nvrmacpibl=1` 空闲进 GC6 / RTD3（PCIe 降 Gen1、功耗个位数）。
    - 电池：`SSDT-BATFULL-GU603ZM.aml`（BAT0 满电校准，避免 100% 后反复充放）+ `SMCBatteryManager.kext 1.3.9`。
    - 结果：合盖 / 手动睡眠正常进低功耗，独显不再空转耗电，开盖 / 按键即唤醒，无睡死、无 30 秒黑屏。
 
@@ -124,7 +124,7 @@ Highlights of V2.0:
 
 - **Intel iGPU — XeGfx 0.3.1, Metal 4** (upgraded from WhateverXe / Metal 2; V2.0 shipped with 0.2.2-beta.1). Linux i915 on LinuxKPI + Mesa ANV + NullMoth's Metal plugin/translator. Original project by **rodgod-rr**: <https://github.com/rodgod-rr/XeGfx-intel-drivers>. Only `XeGfxWebKit.kext` is in the EFI; the driver itself **must be installed into `/Library/Extensions` + `/Library/GPUBundles` from the upstream package**.
 - **dGPU — NullMoth NVIDIA 3.4.1** (RTX 3060 Laptop, Metal 4, system-disk kexts + `NMTrust` + `AMFIPass` + `NullMothSafe.efi`).
-- **Sleep fully working** — `S0ixStandby` + `SSDT-DEEPIDLE` + `SSDT-BATFULL`, `HybridPM` + `AsusPlatform` dGPU gating, `nvrtd3/nvrmaspm/nvrmacpibl`.
+- **Sleep fully working** — `S0ixStandby` + `SSDT-DEEPIDLE` + `SSDT-BATFULL`, `HybridPM` + `AsusPlatform` dGPU gating, `nvrmgc6/nvrmaspm/nvrmacpibl`.
 - **Audio — IOAudioHDA 2.0.0** auto-detects ALC285 and the 4-speaker layout; **no `layout-id` needed anymore**.
 - **GPU sensors — SMCNvidiaGPU 2.6.2** for iStat Menus (MacBookPro16,2 & MacBookPro16,1 injection).
 - **Wi-Fi/BT — ForbiddenItlwm 0.8.0 + BTLEAdvFixup 0.9.15** (AX211, Wi-Fi 6E + AirDrop); Ethernet RTL8125 via 29 `AppleEthernetRL` patches.
@@ -284,6 +284,7 @@ Disable **Secure Boot** (and keep the GPU in hybrid mode if you switch to Window
 
 - Do not change the kext load order.
 - `boot-args` already include `-btleadv`, XeGfx, NullMoth and S0ix parameters; if `NVRAM → Delete` lists `boot-args`, keep it consistent.
+- V2.1.1 `boot-args` (full value, `-s0ixacnortc` newly added): `-lilubetaall -btleadv -allow3d -disablegfxfirmware -ibtcompatbeta ctrsmt=full revpatch=sbvmm,cpuname amfi_get_out_of_my_way=0x1 amfi=0x80 smcbeta -no_compat_check gfxrst=4 -nvrmnoflip keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth nvrmgc6=1 nvrmaspm=1 ipc_control_port_options=0 nvrmacpibl=1 nvfbhidpi=1 -xegfxteste xegfxboot=1 -xefbsleep xegfxpm=1 -s0ixd3 xeintelfbpower=229376 -s0ixacnortc` — see [V2.1.1 release](../../releases/tag/v2.1.1).
 - `SMCNvidiaGPU` binding tables are matched to the NVRM binary; other NVRM versions fall back to on-disk parsing (sensors empty if parsing fails; harmless).
 - This EFI is only for GU603ZM (2022 幻16, i7-12700H + RTX 3060); do not use it on different hardware.
 
