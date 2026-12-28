@@ -8,27 +8,11 @@
             <array>
                 <dict>
                     <key>Comment</key>
-                    <string>firmware DSDT with forward Scopes deferred (loads in macOS's ACPICA)</string>
+                    <string>SSDT-BUS0.aml</string>
                     <key>Enabled</key>
                     <true/>
                     <key>Path</key>
-                    <string>DSDT.aml</string>
-                </dict>
-                <dict>
-                    <key>Comment</key>
-                    <string>SSDT-ALS0.aml</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Path</key>
-                    <string>SSDT-ALS0.aml</string>
-                </dict>
-                <dict>
-                    <key>Comment</key>
-                    <string>SSDT-SBUS.aml</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Path</key>
-                    <string>SSDT-SBUS.aml</string>
+                    <string>SSDT-BUS0.aml</string>
                 </dict>
                 <dict>
                     <key>Comment</key>
@@ -64,14 +48,6 @@
                 </dict>
                 <dict>
                     <key>Comment</key>
-                    <string>SSDT-PNLF.aml</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Path</key>
-                    <string>SSDT-PNLF.aml</string>
-                </dict>
-                <dict>
-                    <key>Comment</key>
                     <string>SSDT-RTCAWAC.aml</string>
                     <key>Enabled</key>
                     <true/>
@@ -80,43 +56,35 @@
                 </dict>
                 <dict>
                     <key>Comment</key>
-                    <string>SSDT-USB-Reset.aml</string>
-                    <key>Enabled</key>
-                    <false/>
-                    <key>Path</key>
-                    <string>SSDT-USB-Reset.aml</string>
-                </dict>
-                <dict>
-                    <key>Comment</key>
-                    <string>SSDT-XHUB-XHCI.aml</string>
+                    <string>USB-ALL</string>
                     <key>Enabled</key>
                     <true/>
                     <key>Path</key>
-                    <string>SSDT-XHUB-XHCI.aml</string>
+                    <string>SSDT-RogM16-XHCI.aml</string>
                 </dict>
                 <dict>
                     <key>Comment</key>
-                    <string>SSDT-TcssTBT4-GU603ZM.aml</string>
+                    <string>BATFULL-GU603ZM</string>
                     <key>Enabled</key>
                     <true/>
                     <key>Path</key>
-                    <string>SSDT-TcssTBT4-GU603ZM.aml</string>
+                    <string>SSDT-BATFULL-GU603ZM.aml</string>
                 </dict>
                 <dict>
                     <key>Comment</key>
-                    <string>SSDT-TB4-NHI.aml</string>
+                    <string>PNLF backlight device for XeGfx (minimal, no _INI)</string>
                     <key>Enabled</key>
                     <true/>
                     <key>Path</key>
-                    <string>SSDT-TB4-NHI.aml</string>
+                    <string>SSDT-PNLF.aml</string>
                 </dict>
                 <dict>
                     <key>Comment</key>
-                    <string>SSDT-USBX.aml</string>
+                    <string>DEEPIDLE-0.11.9</string>
                     <key>Enabled</key>
                     <true/>
                     <key>Path</key>
-                    <string>SSDT-USBX.aml</string>
+                    <string>SSDT-DEEPIDLE.aml</string>
                 </dict>
                 <dict>
                     <key>Comment</key>
@@ -131,6 +99,66 @@
             <array/>
             <key>Patch</key>
             <array>
+                <dict>
+                    <key>Base</key>
+                    <string></string>
+                    <key>BaseSkip</key>
+                    <integer>0</integer>
+                    <key>Comment</key>
+                    <string>Fix ACPI Scope lookup error for \_SB_.PC00.XHCI.RHUB.HS08</string>
+                    <key>Count</key>
+                    <integer>0</integer>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>Find</key>
+                    <data>EEIFLwVfU0JfUEMwMFhIQ0lSSFVCSFMwOAhDQVBEEhoBERcKFIIAAAAUABQAJR0AAAAAAAD/////W4IYRENBTQhfQURSCggUC19QTEQApENBUEQQiN0CX1NCXw==</data>
+                    <key>Limit</key>
+                    <integer>0</integer>
+                    <key>Mask</key>
+                    <data></data>
+                    <key>OemTableId</key>
+                    <data></data>
+                    <key>Replace</key>
+                    <data>EIviAl9TQl+gQgUBEE4ELwRQQzAwWEhDSVJIVUJIUzA4CENBUEQSGgERFwoUggAAABQAFAAlHQAAAAAAAP////9bghhEQ0FNCF9BRFIKCBQLX1BMRACkQ0FQRA==</data>
+                    <key>ReplaceMask</key>
+                    <data></data>
+                    <key>Skip</key>
+                    <integer>0</integer>
+                    <key>TableLength</key>
+                    <integer>0</integer>
+                    <key>TableSignature</key>
+                    <data>RFNEVA==</data>
+                </dict>
+                <dict>
+                    <key>Base</key>
+                    <string></string>
+                    <key>BaseSkip</key>
+                    <integer>0</integer>
+                    <key>Comment</key>
+                    <string>Fix ACPI Scope lookup error for \_SB_.PC00.XHCI.RHUB.HS10</string>
+                    <key>Count</key>
+                    <integer>0</integer>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>Find</key>
+                    <data>EEsrLwNfU0JfUEMwMFJQMDcIUlNURxIIAgwSAAwJAAhQV1JHEggCDBEADAkBCFdBS0cMDwAMCQhTQ0xLCgYITE5SRAAIV0tFTgAIRkxHVwAIV09GRgAUTAlfRFNXA6A0aXAAV0tFTqArWxJXS09UAKAik1dLT1QBoBqTR0hQT1dBS0cBU0hQT1dBS0cAcABXS09UoU8FoAqQaGpwAVdLRU6hQQVwAFdLRU6gSARbEldLT1QAoBeTV0tPVAoCU0hQT1dBS0cBcAFXS09UoSagJJNXS09UAKALk0dIUE9XQUtHAaEKU0hQT1dBS0cBcAFXS09UW4RDBVJQUjIAAAAUGV9TVEEAoA2TVkRJRAz/////pACkUFNUQRQXX09OXwBTSFBPV0FLRwFQT05fTDIzRBQXX09GRgBwV0tFTkZMR1dETDIzUE9GRhQcUFNUQQCgEVwuUElOX1NUQV9SU1RHpAChA6QBFEAIUE9OXwBQU0QwU0xPVKBABVsSUFdSRwCgMlsSV09GRgCgKZKTV09GRgB4dFszV09GRgALECcAYKAMlWAKyFsidArIYABwAFdPRkZcLlBJTl9PTl9fUFdSR1siUEVQMKARWxJTQ0xLAFNQQ09TQ0xLAVwuUElOX09GRl9SU1RHFEoKUE9GRgBcLlBJTl9PTl9fUlNUR1BTRDNTTE9UoBFbElNDTEsAU1BDT1NDTEsAoE4EWxJQV1JHAKAkWxJXQUtQAKAbkZNXQUtQAJJXS0VOXC5QSU5fT0ZGX1BXUkehD1wuUElOX09GRl9QV1JHoA9bEldPRkYAcFszV09GRqArWxJXQUtHAKAXRkxHV1NHT1ZXQUtHAFNIUE9XQUtHAKEKU0hQT1dBS0cBCF9QUjASBgFSUFIyCF9QUjISBgFSUFIyCF9QUjMSBgFSUFIyCF9TMFcKAxBLCC8FX1NCX1BDMDA=</data>
+                    <key>Limit</key>
+                    <integer>0</integer>
+                    <key>Mask</key>
+                    <data></data>
+                    <key>OemTableId</key>
+                    <data></data>
+                    <key>Replace</key>
+                    <data>EEc0Ll9TQl9QQzAwEEErUlAwNwhSU1RHEggCDBIADAkACFBXUkcSCAIMEQAMCQEIV0FLRwwPAAwJCFNDTEsKBghMTlJEAAhXS0VOAAhGTEdXAAhXT0ZGABRMCV9EU1cDoDRpcABXS0VOoCtbEldLT1QAoCKTV0tPVAGgGpNHSFBPV0FLRwFTSFBPV0FLRwBwAFdLT1ShTwWgCpBoanABV0tFTqFBBXAAV0tFTqBIBFsSV0tPVACgF5NXS09UCgJTSFBPV0FLRwFwAVdLT1ShJqAkk1dLT1QAoAuTR0hQT1dBS0cBoQpTSFBPV0FLRwFwAVdLT1RbhEMFUlBSMgAAABQZX1NUQQCgDZNWRElEDP////+kAKRQU1RBFBdfT05fAFNIUE9XQUtHAVBPTl9MMjNEFBdfT0ZGAHBXS0VORkxHV0RMMjNQT0ZGFBxQU1RBAKARXC5QSU5fU1RBX1JTVEekAKEDpAEUQAhQT05fAFBTRDBTTE9UoEAFWxJQV1JHAKAyWxJXT0ZGAKApkpNXT0ZGAHh0WzNXT0ZGAAsQJwBgoAyVYArIWyJ0CshgAHAAV09GRlwuUElOX09OX19QV1JHWyJQRVAwoBFbElNDTEsAU1BDT1NDTEsBXC5QSU5fT0ZGX1JTVEcUSgpQT0ZGAFwuUElOX09OX19SU1RHUFNEM1NMT1SgEVsSU0NMSwBTUENPU0NMSwCgTgRbElBXUkcAoCRbEldBS1AAoBuRk1dBS1AAkldLRU5cLlBJTl9PRkZfUFdSR6EPXC5QSU5fT0ZGX1BXUkegD1sSV09GRgBwWzNXT0ZGoCtbEldBS0cAoBdGTEdXU0dPVldBS0cAU0hQT1dBS0cAoQpTSFBPV0FLRwEIX1BSMBIGAVJQUjIIX1BSMhIGAVJQUjIIX1BSMxIGAVJQUjIIX1MwVwoDo6OgRwgBEEMILwM=</data>
+                    <key>ReplaceMask</key>
+                    <data></data>
+                    <key>Skip</key>
+                    <integer>0</integer>
+                    <key>TableLength</key>
+                    <integer>0</integer>
+                    <key>TableSignature</key>
+                    <data>RFNEVA==</data>
+                </dict>
                 <dict>
                     <key>Base</key>
                     <string></string>
@@ -152,36 +180,6 @@
                     <data></data>
                     <key>Replace</key>
                     <data>TBQUWFNUQQ==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data></data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>PNLF to XNLF Rename</string>
-                    <key>Count</key>
-                    <integer>0</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UE5MRg==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data></data>
-                    <key>Replace</key>
-                    <data>WE5MRg==</data>
                     <key>ReplaceMask</key>
                     <data></data>
                     <key>Skip</key>
@@ -220,1326 +218,6 @@
                     <integer>0</integer>
                     <key>TableSignature</key>
                     <data></data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR20 (UID 20): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyMAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyMAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR21 (UID 21): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyMQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyMQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR22 (UID 22): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyMghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyMghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR23 (UID 23): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyMwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyMwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR24 (UID 24): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyNAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyNAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR25 (UID 25): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyNQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyNQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR26 (UID 26): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyNghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyNghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR27 (UID 27): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyNwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyNwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR28 (UID 28): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyOAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyOAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR29 (UID 29): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIyOQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIyOQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR30 (UID 30): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzMAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzMAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR31 (UID 31): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzMQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzMQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR32 (UID 32): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzMghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzMghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR33 (UID 33): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzMwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzMwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR34 (UID 34): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzNAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzNAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR35 (UID 35): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzNQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzNQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR36 (UID 36): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzNghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzNghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR37 (UID 37): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzNwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzNwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR38 (UID 38): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzOAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzOAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR39 (UID 39): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFIzOQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFIzOQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR40 (UID 40): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0MAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0MAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR41 (UID 41): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0MQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0MQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR42 (UID 42): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0MghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0MghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR43 (UID 43): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0MwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0MwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR44 (UID 44): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0NAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0NAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR45 (UID 45): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0NQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0NQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR46 (UID 46): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0NghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0NghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR47 (UID 47): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0NwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0NwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR48 (UID 48): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0OAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0OAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR49 (UID 49): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI0OQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI0OQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR50 (UID 50): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1MAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1MAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR51 (UID 51): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1MQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1MQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR52 (UID 52): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1MghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1MghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR53 (UID 53): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1MwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1MwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR54 (UID 54): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1NAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1NAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR55 (UID 55): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1NQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1NQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR56 (UID 56): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1NghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1NghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR57 (UID 57): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1NwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1NwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR58 (UID 58): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1OAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1OAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR59 (UID 59): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI1OQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI1OQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR60 (UID 60): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI2MAhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI2MAhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR61 (UID 61): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI2MQhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI2MQhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR62 (UID 62): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI2MghfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI2MghfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
-                </dict>
-                <dict>
-                    <key>Base</key>
-                    <string></string>
-                    <key>BaseSkip</key>
-                    <integer>0</integer>
-                    <key>Comment</key>
-                    <string>Hide processor PR63 (UID 63): not enabled in the MADT</string>
-                    <key>Count</key>
-                    <integer>1</integer>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Find</key>
-                    <data>UFI2MwhfSElEDUFDUEkwMDA3AA==</data>
-                    <key>Limit</key>
-                    <integer>0</integer>
-                    <key>Mask</key>
-                    <data></data>
-                    <key>OemTableId</key>
-                    <data>Tm90ZWJvb2s=</data>
-                    <key>Replace</key>
-                    <data>UFI2MwhfSElEDVhDUEkwMDA3AA==</data>
-                    <key>ReplaceMask</key>
-                    <data></data>
-                    <key>Skip</key>
-                    <integer>0</integer>
-                    <key>TableLength</key>
-                    <integer>0</integer>
-                    <key>TableSignature</key>
-                    <data>RFNEVA==</data>
                 </dict>
             </array>
             <key>Quirks</key>
@@ -1592,7 +270,7 @@
             <key>Quirks</key>
             <dict>
                 <key>AllowRelocationBlock</key>
-                <true/>
+                <false/>
                 <key>AvoidRuntimeDefrag</key>
                 <true/>
                 <key>ClearTaskSwitchBit</key>
@@ -1610,7 +288,7 @@
                 <key>EnableWriteUnprotector</key>
                 <false/>
                 <key>FixupAppleEfiImages</key>
-                <false/>
+                <true/>
                 <key>ForceBooterSignature</key>
                 <false/>
                 <key>ForceExitBootServices</key>
@@ -1651,35 +329,10 @@
                     <key>controller-polling</key>
                     <data></data>
                 </dict>
-                <key>PciRoot(0x0)/Pci(0x1F,0x3)</key>
-                <dict>
-                    <key>layout-id</key>
-                    <integer>97</integer>
-                </dict>
-                <key>PciRoot(0x0)/Pci(0x1c,0x0)/Pci(0x0,0x0)</key>
-                <dict>
-                    <key>built-in</key>
-                    <data>AQ==</data>
-                </dict>
                 <key>PciRoot(0x0)/Pci(0x2,0x0)</key>
                 <dict>
-                    <key>framebuffer-patch-enable</key>
-                    <data>AQAAAA==</data>
-                    <key>framebuffer-stolenmem</key>
-                    <data>AADAAw==</data>
-                </dict>
-                <key>PciRoot(0x0)/Pci(0xD,0x2)</key>
-                <dict>
-                    <key>AAPL,Thunderbolt</key>
-                    <data>AQ==</data>
-                    <key>built-in</key>
-                    <data>AQ==</data>
-                    <key>class-code</key>
-                    <data>AIAIAA==</data>
                     <key>device-id</key>
-                    <data>F4oAAA==</data>
-                    <key>vendor-id</key>
-                    <data>hoAAAA==</data>
+                    <data>//8AAA==</data>
                 </dict>
             </dict>
             <key>Delete</key>
@@ -1711,6 +364,24 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
+                    <string>XeGfxWebKit.kext</string>
+                    <key>Comment</key>
+                    <string>V | XeGfx boot loader (pulls XeGfx from /Library/Extensions when xegfxboot=1)</string>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/XeGfxWebKit</string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
                     <string>VirtualSMC.kext</string>
                     <key>Comment</key>
                     <string>V1.3.9</string>
@@ -1727,19 +398,19 @@
                 </dict>
                 <dict>
                     <key>Arch</key>
-                    <string>Any</string>
+                    <string>x86_64</string>
                     <key>BundlePath</key>
-                    <string>DisplayBrightness.kext</string>
+                    <string>NMTrust.kext</string>
                     <key>Comment</key>
-                    <string>V0.0.45</string>
+                    <string>V | NullMoth: code signing stays on, only the driver files are let through</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/DisplayBrightness</string>
+                    <string>Contents/MacOS/NMTrust</string>
                     <key>MaxKernel</key>
-                    <string></string>
+                    <string>25.99.99</string>
                     <key>MinKernel</key>
-                    <string></string>
+                    <string>25.0.0</string>
                     <key>PlistPath</key>
                     <string>Contents/Info.plist</string>
                 </dict>
@@ -1747,49 +418,13 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>AMFIAnchor.kext</string>
+                    <string>AMFIPass.kext</string>
                     <key>Comment</key>
-                    <string>V0.1.2</string>
+                    <string>V1.4.1</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/AMFIAnchor</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>AMFIAnchorInjector.kext</string>
-                    <key>Comment</key>
-                    <string>V1.0.0</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string></string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>WhateverXe.kext</string>
-                    <key>Comment</key>
-                    <string>V0.8.6</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/WhateverXe</string>
+                    <string>Contents/MacOS/AMFIPass</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -1801,67 +436,13 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>AppleALC.kext</string>
+                    <string>BrightnessKeys.kext</string>
                     <key>Comment</key>
-                    <string>V1.9.8 | 1.9.8-GU603ZM-alc285-tahoe (Yuuenn fork, layout 97)</string>
+                    <string>V1.0.4</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/AppleALC</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>IntelSSTDMIC.kext</string>
-                    <key>Comment</key>
-                    <string>V1.0.3</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/IntelSSTDMIC</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>SimpleHDA.kext</string>
-                    <key>Comment</key>
-                    <string>V1.0.3</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/SimpleHDA</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>HWPRequestFix.kext</string>
-                    <key>Comment</key>
-                    <string>V | 12700H(6P+8E)</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/HWPRequestFix</string>
+                    <string>Contents/MacOS/BrightnessKeys</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -1891,13 +472,13 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>CpuTscSync.kext</string>
+                    <string>ForgedInvariant.kext</string>
                     <key>Comment</key>
-                    <string>V1.1.3</string>
+                    <string>V1.5.0</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/CpuTscSync</string>
+                    <string>Contents/MacOS/ForgedInvariant</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -1911,7 +492,7 @@
                     <key>BundlePath</key>
                     <string>IntelBluetoothFirmware.kext</string>
                     <key>Comment</key>
-                    <string>V2.5.2</string>
+                    <string>V2.5.4</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
@@ -1947,7 +528,7 @@
                     <key>BundlePath</key>
                     <string>BTLEAdvFixup.kext</string>
                     <key>Comment</key>
-                    <string>V0.9.8</string>
+                    <string>V0.9.15</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
@@ -1955,7 +536,7 @@
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
-                    <string></string>
+                    <string>25.0.0</string>
                     <key>PlistPath</key>
                     <string>Contents/Info.plist</string>
                 </dict>
@@ -1965,7 +546,7 @@
                     <key>BundlePath</key>
                     <string>ForbiddenItlwm.kext</string>
                     <key>Comment</key>
-                    <string>V0.7.0</string>
+                    <string>V0.8.0</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
@@ -1973,25 +554,7 @@
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>IntelBTPatcher.kext</string>
-                    <key>Comment</key>
-                    <string>V2.5.2</string>
-                    <key>Enabled</key>
-                    <false/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/IntelBTPatcher</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
+                    <string>25.0.0</string>
                     <key>PlistPath</key>
                     <string>Contents/Info.plist</string>
                 </dict>
@@ -2024,24 +587,6 @@
                     <true/>
                     <key>ExecutablePath</key>
                     <string>Contents/MacOS/RestrictEvents</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
-                    <string>IntelPower.kext</string>
-                    <key>Comment</key>
-                    <string>V | IntelPower + IORegistry publish</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/IntelPower</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -2089,9 +634,27 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
+                    <string>SMCProcessor.kext</string>
+                    <key>Comment</key>
+                    <string>V1.3.9</string>
+                    <key>Enabled</key>
+                    <false/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/SMCProcessor</string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
                     <string>SMCNvidiaGPU.kext</string>
                     <key>Comment</key>
-                    <string>V2.5 |SMCNvidiaGPU+ IORegistry publish</string>
+                    <string>V2.6.2 |SMCNvidiaGPU+ IORegistry publish</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
@@ -2107,29 +670,11 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>SMCProcessor.kext</string>
-                    <key>Comment</key>
-                    <string>V1.3.9</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>ExecutablePath</key>
-                    <string>Contents/MacOS/SMCProcessor</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>PlistPath</key>
-                    <string>Contents/Info.plist</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>BundlePath</key>
                     <string>SMCSuperIO.kext</string>
                     <key>Comment</key>
                     <string>V1.3.9</string>
                     <key>Enabled</key>
-                    <true/>
+                    <false/>
                     <key>ExecutablePath</key>
                     <string>Contents/MacOS/SMCSuperIO</string>
                     <key>MaxKernel</key>
@@ -2199,7 +744,7 @@
                     <key>BundlePath</key>
                     <string>VoodooI2C.kext</string>
                     <key>Comment</key>
-                    <string>V2.9.1</string>
+                    <string>V2.9.1 |Rog Zephyrus M16</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
@@ -2233,13 +778,13 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>AsusWmi.kext</string>
+                    <string>AsusPlatform.kext</string>
                     <key>Comment</key>
-                    <string>V | AsusWmi + IORegistry publish</string>
+                    <string>V0.3.4 |AsusWmi + IORegistry publish</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/AsusWmi</string>
+                    <string>Contents/MacOS/AsusPlatform</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -2251,17 +796,71 @@
                     <key>Arch</key>
                     <string>Any</string>
                     <key>BundlePath</key>
-                    <string>AMFIPass.kext</string>
+                    <string>HybridPM.kext</string>
                     <key>Comment</key>
-                    <string>V1.4.1</string>
+                    <string>V1.0.0</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
-                    <string>Contents/MacOS/AMFIPass</string>
+                    <string>Contents/MacOS/HybridPM</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
-                    <string>20.0.0</string>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
+                    <string>IntelPowerMSR.kext</string>
+                    <key>Comment</key>
+                    <string>V0.2.0</string>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/IntelPowerMSR</string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
+                    <string>IOAudioHDA.kext</string>
+                    <key>Comment</key>
+                    <string>V2.0.0 |GU603ZM ALC285 </string>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/IOAudioHDA</string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
+                    <string>OpenUSB4.kext</string>
+                    <key>Comment</key>
+                    <string>V0.11.1</string>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/OpenUSB4</string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
                     <key>PlistPath</key>
                     <string>Contents/Info.plist</string>
                 </dict>
@@ -2271,11 +870,29 @@
                     <key>BundlePath</key>
                     <string>Applessd.kext</string>
                     <key>Comment</key>
-                    <string>V1.1</string>
+                    <string>V1.1 |NVME</string>
                     <key>Enabled</key>
                     <true/>
                     <key>ExecutablePath</key>
                     <string></string>
+                    <key>MaxKernel</key>
+                    <string></string>
+                    <key>MinKernel</key>
+                    <string></string>
+                    <key>PlistPath</key>
+                    <string>Contents/Info.plist</string>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>Any</string>
+                    <key>BundlePath</key>
+                    <string>S0ixStandby.kext</string>
+                    <key>Comment</key>
+                    <string>V0.12.0</string>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>ExecutablePath</key>
+                    <string>Contents/MacOS/S0ixStandby</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
@@ -2288,35 +905,19 @@
             <array>
                 <dict>
                     <key>Arch</key>
-                    <string>Any</string>
+                    <string>x86_64</string>
                     <key>Comment</key>
-                    <string>NullMoth NVIDIA: keep firmware framebuffer off display 0</string>
+                    <string>Prevent firmware framebuffer from taking display index 0 from NVRMFB</string>
                     <key>Enabled</key>
-                    <true/>
+                    <false/>
                     <key>Identifier</key>
                     <string>com.apple.iokit.IONDRVSupport</string>
                     <key>MaxKernel</key>
                     <string></string>
                     <key>MinKernel</key>
-                    <string></string>
+                    <string>24.0.0</string>
                     <key>Strategy</key>
                     <string>Exclude</string>
-                </dict>
-                <dict>
-                    <key>Arch</key>
-                    <string>Any</string>
-                    <key>Comment</key>
-                    <string>TEMP: disable NullMoth NMXAudio dummy HDMI/DP audio for built-in HDA test</string>
-                    <key>Enabled</key>
-                    <true/>
-                    <key>Identifier</key>
-                    <string>com.nullmoth.NMXAudio</string>
-                    <key>MaxKernel</key>
-                    <string></string>
-                    <key>MinKernel</key>
-                    <string></string>
-                    <key>Strategy</key>
-                    <string>Disable</string>
                 </dict>
             </array>
             <key>Emulate</key>
@@ -3208,33 +1809,93 @@
                 </dict>
                 <dict>
                     <key>Arch</key>
-                    <string>Any</string>
+                    <string>x86_64</string>
                     <key>Base</key>
-                    <string>_cpu_thread_alloc</string>
+                    <string></string>
                     <key>Comment</key>
-                    <string>force HT enabled for Sequoia or later</string>
+                    <string>Visual | thread_quantum_expire, thread_unblock, thread_invoke | Remove non-monotonic time panic | 12.0+</string>
                     <key>Count</key>
-                    <integer>1</integer>
+                    <integer>3</integer>
                     <key>Enabled</key>
                     <true/>
                     <key>Find</key>
-                    <data>QYuGlAEAAA==</data>
+                    <data>SAAAAAIAAEgAAFgAAAAPAAAAAAA=</data>
                     <key>Identifier</key>
                     <string>kernel</string>
                     <key>Limit</key>
                     <integer>0</integer>
                     <key>Mask</key>
-                    <data></data>
+                    <data>/wAAD/////8AAP8AAAD/AAAAAAA=</data>
                     <key>MaxKernel</key>
-                    <string></string>
+                    <string>25.99.99</string>
                     <key>MinKernel</key>
-                    <string>24.0.0</string>
+                    <string>21.0.0</string>
                     <key>Replace</key>
-                    <data>uP8AAACQkA==</data>
+                    <data>AAAAAAAAAAAAAAAAAABmkGaQZpA=</data>
                     <key>ReplaceMask</key>
-                    <data></data>
+                    <data>AAAAAAAAAAAAAAAAAAD///////8=</data>
                     <key>Skip</key>
-                    <integer>1</integer>
+                    <integer>0</integer>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>x86_64</string>
+                    <key>Base</key>
+                    <string></string>
+                    <key>Comment</key>
+                    <string>Visual | thread_invoke, thread_dispatch | Remove non-monotonic time panic | 12.0-26.3</string>
+                    <key>Count</key>
+                    <integer>2</integer>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>Find</key>
+                    <data>SAAAgAQAAA8AAAAAAA==</data>
+                    <key>Identifier</key>
+                    <string>kernel</string>
+                    <key>Limit</key>
+                    <integer>0</integer>
+                    <key>Mask</key>
+                    <data>SAAA8P////8AAAAAAA==</data>
+                    <key>MaxKernel</key>
+                    <string>25.3.99</string>
+                    <key>MinKernel</key>
+                    <string>21.0.0</string>
+                    <key>Replace</key>
+                    <data>AAAAAAAAAGaQZpBmkA==</data>
+                    <key>ReplaceMask</key>
+                    <data>AAAAAAAAAP///////w==</data>
+                    <key>Skip</key>
+                    <integer>0</integer>
+                </dict>
+                <dict>
+                    <key>Arch</key>
+                    <string>x86_64</string>
+                    <key>Base</key>
+                    <string></string>
+                    <key>Comment</key>
+                    <string>laobamac | thread_invoke, thread_dispatch | Remove non-monotonic time panic | 26.4+</string>
+                    <key>Count</key>
+                    <integer>2</integer>
+                    <key>Enabled</key>
+                    <true/>
+                    <key>Find</key>
+                    <data>SAAAkAQAAA8AAAAAAA==</data>
+                    <key>Identifier</key>
+                    <string>kernel</string>
+                    <key>Limit</key>
+                    <integer>0</integer>
+                    <key>Mask</key>
+                    <data>SAAA8P////8AAAAAAA==</data>
+                    <key>MaxKernel</key>
+                    <string>25.99.99</string>
+                    <key>MinKernel</key>
+                    <string>25.4.0</string>
+                    <key>Replace</key>
+                    <data>AAAAAAAAAGaQZpBmkA==</data>
+                    <key>ReplaceMask</key>
+                    <data>AAAAAAAAAP///////w==</data>
+                    <key>Skip</key>
+                    <integer>0</integer>
                 </dict>
             </array>
             <key>Quirks</key>
@@ -3333,14 +1994,14 @@
                 <key>TakeoffDelay</key>
                 <integer>0</integer>
                 <key>Timeout</key>
-                <integer>1</integer>
+                <integer>5</integer>
             </dict>
             <key>Debug</key>
             <dict>
                 <key>AppleDebug</key>
                 <false/>
                 <key>ApplePanic</key>
-                <true/>
+                <false/>
                 <key>DisableWatchDog</key>
                 <true/>
                 <key>DisplayDelay</key>
@@ -3352,7 +2013,7 @@
                 <key>SysReport</key>
                 <false/>
                 <key>Target</key>
-                <integer>0</integer>
+                <integer>3</integer>
             </dict>
             <key>Entries</key>
             <array/>
@@ -3371,7 +2032,7 @@
                 <key>EnablePassword</key>
                 <false/>
                 <key>ExposeSensitiveData</key>
-                <integer>7</integer>
+                <integer>6</integer>
                 <key>HaltLevel</key>
                 <integer>2147483648</integer>
                 <key>PasswordHash</key>
@@ -3495,7 +2156,7 @@
                     <key>bluetoothInternalControllerInfo</key>
                     <data>AAAAAAAAAAAAAAAAAAA=</data>
                     <key>boot-args</key>
-                    <string>-v -allow3d -disablegfxfirmware -sstdmiclayout=auto nmxaudio=2 -btleadv -btleadvnodupfilter itlawdlsched=1 -itlawdlmultipeer -itlawdlamsdurx -itlawdlamsdutx -itlwmwpa3 -igfxdvmt -vi2c-force-polling ctrsmt=full revpatch=sbvmm amfi_get_out_of_my_way=0x1 amfi=0x80 -lilubetaall smcbeta -no_compat_check gfxrst=4 -nvrmnoflip debug=0x100 darkwake=0 nvrmacpibl=1 keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth</string>
+                    <string>-lilubetaall -btleadv -allow3d -disablegfxfirmware -ibtcompatbeta ctrsmt=full revpatch=sbvmm,cpuname amfi_get_out_of_my_way=0x1 amfi=0x80 smcbeta -no_compat_check gfxrst=4 -nvrmnoflip keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth nvrmgc6=1 nvrmaspm=1 ipc_control_port_options=0 nvrmacpibl=1 nvfbhidpi=1 -xegfxteste xegfxboot=1 -xefbsleep xegfxpm=1 -s0ixd3 xeintelfbpower=229376</string>
                     <key>csr-active-config</key>
                     <data>QwoAAA==</data>
                     <key>prev-lang:kbd</key>
@@ -3568,8 +2229,10 @@
             <dict>
                 <key>AdviseFeatures</key>
                 <false/>
+                <key>DeviceColors</key>
+                <data></data>
                 <key>MLB</key>
-                <string>xxxxxxxxxxxxxxxxx</string>
+                <string></string>
                 <key>MaxBIOSVersion</key>
                 <false/>
                 <key>ProcessorType</key>
@@ -3581,9 +2244,9 @@
                 <key>SystemMemoryStatus</key>
                 <string>Auto</string>
                 <key>SystemProductName</key>
-                <string>MacBookPro16,1</string>
+                <string>MacBookPro16,2</string>
                 <key>SystemSerialNumber</key>
-                <string>xxxxxxxxxxxxx</string>
+                <string></string>
                 <key>SystemUUID</key>
                 <string></string>
             </dict>
@@ -3643,6 +2306,8 @@
                 <integer>1</integer>
                 <key>PointerSpeedMul</key>
                 <integer>1</integer>
+                <key>SimpleTextInputEx</key>
+                <string></string>
             </dict>
             <key>Audio</key>
             <dict>
@@ -3681,7 +2346,7 @@
                     <key>Enabled</key>
                     <true/>
                     <key>HideVerbose</key>
-                    <false/>
+                    <true/>
                     <key>LoadEarly</key>
                     <false/>
                     <key>Path</key>
@@ -3695,7 +2360,7 @@
                     <key>Enabled</key>
                     <true/>
                     <key>HideVerbose</key>
-                    <false/>
+                    <true/>
                     <key>LoadEarly</key>
                     <false/>
                     <key>Path</key>
@@ -3709,7 +2374,7 @@
                     <key>Enabled</key>
                     <true/>
                     <key>HideVerbose</key>
-                    <false/>
+                    <true/>
                     <key>LoadEarly</key>
                     <false/>
                     <key>Path</key>
@@ -3723,7 +2388,7 @@
                     <key>Enabled</key>
                     <true/>
                     <key>HideVerbose</key>
-                    <false/>
+                    <true/>
                     <key>LoadEarly</key>
                     <false/>
                     <key>Path</key>
@@ -3737,7 +2402,7 @@
                     <key>Enabled</key>
                     <true/>
                     <key>HideVerbose</key>
-                    <false/>
+                    <true/>
                     <key>LoadEarly</key>
                     <false/>
                     <key>Path</key>
