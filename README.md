@@ -4,7 +4,7 @@
 
 适用于 ASUS ROG Zephyrus M16（2022，GU603ZM：i7-12700H · Intel Iris Xe 96EU · RTX 3060 Laptop 6GB）的黑苹果 EFI。
 
-> **V2.0 是跨度最大的一版**：Intel 核显从 WhateverXe（Metal 2）换成 **XeGfx 0.2.2-beta.1（Metal 4）**；声卡改用 **IOAudioHDA 2.0.0**（免 layout-id，自动识别）；**睡眠全链路打通**；显卡传感器升级 **SMCNvidiaGPU 2.6.2**；独显驱动 **NullMoth NVIDIA 3.4.1** 双卡 Metal 4。
+> **V2.0 是跨度最大的一版**：Intel 核显从 WhateverXe（Metal 2）换成 **XeGfx 0.2.2-beta.1（Metal 4，V2.1 起已升级至 0.3.1）**；声卡改用 **IOAudioHDA 2.0.0**（免 layout-id，自动识别）；**睡眠全链路打通**；显卡传感器升级 **SMCNvidiaGPU 2.6.2**；独显驱动 **NullMoth NVIDIA 3.4.1** 双卡 Metal 4。
 > 完整更新日志见 [Releases · v2.0](../../releases/tag/v2.0)，EFI 下载见 [Releases](../../releases)。
 
 如果这个 EFI 对你有帮助，请给这个项目点个 Star。
@@ -20,7 +20,7 @@
 
 ### 功能与改动说明
 
-1. **Intel 核显：XeGfx 0.2.2-beta.1 —— 从 Metal 2 升级到 Metal 4**
+1. **Intel 核显：XeGfx 0.3.1 —— 从 Metal 2 升级到 Metal 4**
 
    V2.0 最大的亮点。核显驱动由 V1.4 的 WhateverXe 0.9.0 整体换代成 **XeGfx**（Linux i915 跑在 macOS 内核的 LinuxKPI 上 + Mesa ANV + NullMoth Metal 插件 / 着色器翻译器）：
 
@@ -28,7 +28,7 @@
    - 视频引擎：H.264 / HEVC (Main, Main 10) / VP9 / AV1 硬解；H.264 / HEVC (8/10bit) 硬编码。
    - 显示：全刷新率 / 亮度 / 夜览 / 色彩配置 / HiDPI（可选）/ PSR1/DC5/DC6 面板省电。
    - **原作者**：`rodgod-rr` —— 项目地址：**<https://github.com/rodgod-rr/XeGfx-intel-drivers>**（*XeGfx Intel Graphics Driver for macOS*；上游 WTLIntelGfx / xegfx-g15-5530）。本项目只是使用者并致谢。
-   - **EFI 里只有 `XeGfxWebKit.kext 1.0.0`**（OpenCore 侧引导器 + Safari GPU 进程放行）。真正的驱动 **必须另装系统盘包**：`XeGfx 0.2.2-beta.1` 会把 `XeGfx.kext`、`XeGfxAccel.kext`、`XeGfxIntelFB.kext`、`XeGfxAGDC.kext` 装进 `/Library/Extensions/`，把 `NVMTLDriverXe.bundle`、`nvmtl-xe/` 装进 `/Library/GPUBundles/`。**只换 EFI 不装它，核显无加速！**
+   - **EFI 里只有 `XeGfxWebKit.kext 1.0.0`**（OpenCore 侧引导器 + Safari GPU 进程放行）。真正的驱动 **必须另装系统盘包**：`XeGfx 0.3.1`（V2.0 首发为 0.2.2-beta.1）会把 `XeGfx.kext`、`XeGfxAccel.kext`、`XeGfxIntelFB.kext`、`XeGfxAGDC.kext` 装进 `/Library/Extensions/`，把 `NVMTLDriverXe.bundle`、`nvmtl-xe/` 装进 `/Library/GPUBundles/`。**只换 EFI 不装它，核显无加速！**
    - EFI 通过 `device-id=FFFF0000` 把核显喂给 XeGfx（XeGfx 只匹配这个假 ID），boot-args：`-xegfxteste xegfxboot=1 -xefbsleep`（+ `-allow3d -disablegfxfirmware`）。
    - **不要同时启用 WhateverXe / WhateverGreen / NootedBlue**；更换驱动后首次启动会编译着色器（较慢），之后走磁盘缓存；驱动加载时不要跑 `spindump` / `stackshot`。
 
@@ -101,7 +101,7 @@
 
 | 项目 | V1.4 | V2.0 |
 |---|---|---|
-| Intel 核显 | WhateverXe 0.9.0（Metal 2） | **XeGfx 0.2.2-beta.1（Metal 4）** |
+| Intel 核显 | WhateverXe 0.9.0（Metal 2） | **XeGfx 0.2.2-beta.1（Metal 4；V2.1 起升级至 0.3.1）** |
 | 声卡 | SimpleHDA 1.0.4 + `layout-id=99` | **IOAudioHDA 2.0.0**（免 layout-id，自动识别 ALC285 四喇叭） |
 | 睡眠 | 独显模式不省电 | **S0ixStandby 0.10.23 + SSDT-DEEPIDLE + `-xefbsleep -s0ix*`** 全链路 |
 | 独显传感器 | SMCNvidiaGPU 2.5.1 | **SMCNvidiaGPU 2.6.2**（含 16,2 / 16,1 注入） |
@@ -122,7 +122,7 @@ This repository contains the OpenCore EFI folder for the ASUS ROG Zephyrus M16 (
 
 Highlights of V2.0:
 
-- **Intel iGPU — XeGfx 0.2.2-beta.1, Metal 4** (upgraded from WhateverXe / Metal 2). Linux i915 on LinuxKPI + Mesa ANV + NullMoth's Metal plugin/translator. Original project by **rodgod-rr**: <https://github.com/rodgod-rr/XeGfx-intel-drivers>. Only `XeGfxWebKit.kext` is in the EFI; the driver itself **must be installed into `/Library/Extensions` + `/Library/GPUBundles` from the upstream package**.
+- **Intel iGPU — XeGfx 0.3.1, Metal 4** (upgraded from WhateverXe / Metal 2; V2.0 shipped with 0.2.2-beta.1). Linux i915 on LinuxKPI + Mesa ANV + NullMoth's Metal plugin/translator. Original project by **rodgod-rr**: <https://github.com/rodgod-rr/XeGfx-intel-drivers>. Only `XeGfxWebKit.kext` is in the EFI; the driver itself **must be installed into `/Library/Extensions` + `/Library/GPUBundles` from the upstream package**.
 - **dGPU — NullMoth NVIDIA 3.4.1** (RTX 3060 Laptop, Metal 4, system-disk kexts + `NMTrust` + `AMFIPass` + `NullMothSafe.efi`).
 - **Sleep fully working** — `S0ixStandby` + `SSDT-DEEPIDLE` + `SSDT-BATFULL`, `HybridPM` + `AsusPlatform` dGPU gating, `nvrtd3/nvrmaspm/nvrmacpibl`.
 - **Audio — IOAudioHDA 2.0.0** auto-detects ALC285 and the 4-speaker layout; **no `layout-id` needed anymore**.
@@ -229,7 +229,7 @@ Disable **Secure Boot** (and keep the GPU in hybrid mode if you switch to Window
 
 1. Download the latest `EFI-GU603ZM-v2.0.zip` from [Releases](../../releases) and unzip it.
 2. **Install the system-disk drivers first** (they are NOT inside the EFI):
-   - **XeGfx 0.2.2-beta.1**: get the package from <https://github.com/rodgod-rr/XeGfx-intel-drivers/releases>, then follow its `INSTALL.md` (`sudo bash instalar.sh ensaio` → `sudo ADHOC=1 bash instalar.sh instalar`; undo with `sudo bash instalar.sh voltar`).
+   - **XeGfx 0.3.1**: get the package from <https://github.com/rodgod-rr/XeGfx-intel-drivers/releases>, then follow its `INSTALL.md` (`sudo bash instalar.sh ensaio` → `sudo ADHOC=1 bash instalar.sh instalar`; undo with `sudo bash instalar.sh voltar`).
    - **NullMoth NVIDIA 3.4.1**: verify `/Library/Extensions/NVRM`, `NVAccel`, `NVRMFB`, `NVRMAGDC` are 3.4.1 (this EFI is tuned for 3.4.1).
 3. Mount the ESP, **back up your existing EFI folder**, then copy the unzipped `EFI` folder onto the ESP (replace).
 4. Reboot (first boot after changing drivers may compile shaders and feel slow; Reset NVRAM if needed).
@@ -254,7 +254,7 @@ Disable **Secure Boot** (and keep the GPU in hybrid mode if you switch to Window
 | Lilu | 1.7.3 | EFI |
 | VirtualSMC | 1.3.9 | EFI |
 | XeGfxWebKit | 1.0.0 | EFI |
-| XeGfx (system disk) | 0.2.2-beta.1 | /Library/Extensions |
+| XeGfx (system disk) | 0.3.1 | /Library/Extensions |
 | NullMoth NVIDIA (system disk) | 3.4.1 | /Library/Extensions |
 | SMCNvidiaGPU | 2.6.2 | EFI |
 | IOAudioHDA | 2.0.0 | EFI |
